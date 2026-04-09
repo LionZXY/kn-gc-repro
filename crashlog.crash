@@ -1,0 +1,938 @@
+Process:               BUSY [3125]
+Path:                  /Applications/BUSY.app/Contents/MacOS/BUSY
+Identifier:            app.busy
+Version:               3.1.3 (413)
+App Item ID:           6738797176
+Code Type:             ARM-64
+Parent Process:        launchd [1]
+User ID:               501
+
+Date/Time:             2026-04-08 15:37:39.1061 +0100
+OS Version:            macOS 15.7.4 (24G517)
+Report Version:        12
+Anonymous UUID:        
+
+
+Time Awake Since Boot: 8500 seconds
+
+System Integrity Protection: enabled
+
+Crashed Thread:        20
+
+Exception Type:        EXC_BAD_ACCESS (SIGSEGV)
+Exception Codes:       KERN_INVALID_ADDRESS at 0x000000011fbf3fea
+Exception Codes:       0x0000000000000001, 0x000000011fbf3fea
+
+Termination Reason:    Namespace SIGNAL, Code 11 Segmentation fault: 11
+Terminating Process:   exc handler [3125]
+
+VM Region Info: 0x11fbf3fea is not in any region.  Bytes after previous region: 16363  Bytes before following region: 22
+      REGION TYPE                    START - END         [ VSIZE] PRT/MAX SHRMOD  REGION DETAIL
+      MALLOC metadata             11fbec000-11fbf0000    [   16K] rw-/rwx SM=SHM  
+--->  GAP OF 0x4000 BYTES
+      Memory Tag 246              11fbf4000-11fc14000    [  128K] rw-/rwx SM=PRV  
+
+Thread 0:
+0   libswiftCore.dylib            	0x00000001944ddb98 _findExtendedTypeContextDescriptor(swift::TargetContextDescriptor<swift::InProcess> const*, swift::Demangle::__runtime::Demangler&, swift::Demangle::__runtime::Node**) + 1132 (MetadataLookup.cpp:0)
+1   libswiftCore.dylib            	0x00000001944e3034 swift::SubstGenericParametersFromMetadata::buildDescriptorPath(swift::TargetContextDescriptor<swift::InProcess> const*, swift::Demangle::__runtime::Demangler&) const + 240 (MetadataLookup.cpp:3286)
+2   libswiftCore.dylib            	0x00000001944e30e0 swift::SubstGenericParametersFromMetadata::buildDescriptorPath(swift::TargetContextDescriptor<swift::InProcess> const*, swift::Demangle::__runtime::Demangler&) const + 412 (MetadataLookup.cpp:3295)
+3   libswiftCore.dylib            	0x00000001944e3a74 swift::SubstGenericParametersFromMetadata::setup() const + 248 (MetadataLookup.cpp:3407)
+4   libswiftCore.dylib            	0x00000001944e3bd0 swift::SubstGenericParametersFromMetadata::getMetadata(unsigned int, unsigned int) const + 44 (MetadataLookup.cpp:3435)
+5   libswiftCore.dylib            	0x00000001944efd80 (anonymous namespace)::DecodedMetadataBuilder::createGenericTypeParameterType(unsigned int, unsigned int) const + 84 (MetadataLookup.cpp:2131)
+6   libswiftCore.dylib            	0x00000001944e8db8 swift::Demangle::__runtime::TypeDecoder<(anonymous namespace)::DecodedMetadataBuilder>::decodeMangledType(swift::Demangle::__runtime::Node*, unsigned int, bool) + 5872 (TypeDecoder.h:883)
+7   libswiftCore.dylib            	0x00000001944e4aec swift_getTypeByMangledNodeImpl(swift::MetadataRequest, swift::Demangle::__runtime::Demangler&, swift::Demangle::__runtime::Node*, void const* const*, std::__1::function<void const* (unsigned int, u... + 864 (MetadataLookup.cpp:2493)
+8   libswiftCore.dylib            	0x00000001944e0808 swift_getTypeByMangledNode + 352 (CompatibilityOverrideRuntime.def:200)
+9   libswiftCore.dylib            	0x00000001944e5528 swift_getTypeByMangledNameImpl(swift::MetadataRequest, __swift::__runtime::llvm::StringRef, void const* const*, std::__1::function<void const* (unsigned int, unsigned int)>, std::__1::function<swif... + 1188 (MetadataLookup.cpp:2562)
+10  libswiftCore.dylib            	0x00000001944de500 swift_getTypeByMangledName + 352 (CompatibilityOverrideRuntime.def:208)
+11  libswiftCore.dylib            	0x00000001944fa32c swift::_checkGenericRequirements(__swift::__runtime::llvm::ArrayRef<swift::GenericParamDescriptor>, __swift::__runtime::llvm::ArrayRef<swift::TargetGenericRequirementDescriptor<swift::InProcess>>, ... + 2680 (ProtocolConformance.cpp:1943)
+12  libswiftCore.dylib            	0x00000001944fd298 checkInvertibleRequirements(swift::TargetMetadata<swift::InProcess> const*, swift::InvertibleProtocolSet) + 1400 (ProtocolConformance.cpp:1898)
+13  libswiftCore.dylib            	0x00000001944fc47c swift::_checkGenericRequirements(__swift::__runtime::llvm::ArrayRef<swift::GenericParamDescriptor>, __swift::__runtime::llvm::ArrayRef<swift::TargetGenericRequirementDescriptor<swift::InProcess>>, ... + 11208 (ProtocolConformance.cpp:1974)
+14  libswiftCore.dylib            	0x00000001944f8fa0 swift::TargetProtocolConformanceDescriptor<swift::InProcess>::getWitnessTable(swift::TargetMetadata<swift::InProcess> const*) const + 300 (ProtocolConformance.cpp:338)
+15  libswiftCore.dylib            	0x00000001944ff638 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool) + 1432 (ProtocolConformance.cpp:1019)
+16  libswiftCore.dylib            	0x00000001944fd6d0 swift_conformsToProtocol + 80 (CompatibilityOverrideRuntime.def:181)
+17  SwiftUICore                   	0x00000001e971bfe4 specialized TupleTypeDescription.init(_:) + 372
+18  SwiftUICore                   	0x00000001e971b28c specialized static TupleDescriptor.tupleDescription(_:) + 176 (TupleDescriptor.swift:21)
+19  SwiftUICore                   	0x00000001e971cee8 static TupleView._makeViewList(view:inputs:) + 116 (TupleView.swift:39)
+20  SwiftUICore                   	0x00000001e98e27b0 closure #2 in static _VariadicView.Tree<>._makeView(view:inputs:) + 464 (VariadicView.swift:335)
+21  SwiftUICore                   	0x00000001e999fae4 static Layout.makeLayoutView(root:inputs:body:) + 1308 (Layout.swift:677)
+22  SwiftUI                       	0x00000001b2a59a9c SwiftUIGlue.makeLayoutView<A>(root:inputs:body:) + 24 (CoreGlue.swift:742)
+23  SwiftUICore                   	0x00000001e9792138 protocol witness for static _VariadicView_ViewRoot._makeView(root:inputs:body:) in conformance _VStackLayout + 252
+24  SwiftUICore                   	0x00000001e98e255c static _VariadicView.Tree<>._makeView(view:inputs:) + 660 (VariadicView.swift:331)
+25  SwiftUICore                   	0x00000001e95ffc44 static VStack._makeView(view:inputs:) + 396 (VStack.swift:65)
+26  SwiftUICore                   	0x00000001e99f80fc TypedUnaryViewGenerator.makeView(inputs:indirectMap:) + 404 (ViewList.swift:2274)
+27  SwiftUICore                   	0x00000001e99f52f4 closure #1 in UnaryElements.makeElements(from:inputs:indirectMap:body:) + 352 (ViewList.swift:1762)
+28  SwiftUICore                   	0x00000001e999c298 <deduplicated_symbol> + 68
+29  SwiftUICore                   	0x00000001e962aa24 static ViewModifierContentProvider.providerMakeView(view:inputs:) + 468 (CustomViewModifier.swift:85)
+30  SwiftUICore                   	0x00000001e962aecc static PlaceholderContentView._makeView(view:inputs:) + 108 (CustomViewModifier.swift:55)
+31  SwiftUICore                   	0x00000001e9cee078 closure #2 in static ModifiedContent<>._makeView(view:inputs:) + 368 (ViewModifier.swift:443)
+32  SwiftUICore                   	0x00000001e9d1bc3c specialized static _RendererEffect._makeRendererEffect(effect:inputs:body:) + 844
+33  SwiftUICore                   	0x00000001e9d1b70c specialized static _RendererEffect._makeRendererEffect(effect:inputs:body:) + 108
+34  SwiftUICore                   	0x00000001e97ce2d8 specialized static RendererEffect.makeRendererEffect(effect:inputs:body:) + 236
+35  SwiftUICore                   	0x00000001e97c24c0 protocol witness for static ViewModifier._makeView(modifier:inputs:body:) in conformance OpacityRendererEffect + 60 (<compiler-generated>:207)
+36  SwiftUICore                   	0x00000001e9cede58 static ModifiedContent<>._makeView(view:inputs:) + 448 (ViewModifier.swift:440)
+37  SwiftUICore                   	0x00000001e9d3edf8 static Transition.makeView(view:inputs:body:) + 468 (Transition.swift:112)
+38  SwiftUICore                   	0x00000001e999804c DynamicLayoutViewAdaptor.MakeTransition.visit<A>(_:) + 1112 (DynamicLayoutView.swift:260)
+39  SwiftUICore                   	0x00000001e9d176e4 TransitionBox.visitBase<A>(applying:) + 120 (AnyTransition.swift:80)
+40  SwiftUICore                   	0x00000001e9997a44 closure #2 in DynamicLayoutViewAdaptor.makeItemLayout(item:uniqueId:inputs:containerInfo:containerInputs:) + 676 (DynamicLayoutView.swift:216)
+41  SwiftUICore                   	0x00000001e999b7f0 partial apply for closure #2 in DynamicLayoutViewAdaptor.makeItemLayout(item:uniqueId:inputs:containerInfo:containerInputs:) + 56 (<compiler-generated>:0)
+42  SwiftUICore                   	0x00000001e998acf8 thunk for @callee_guaranteed (@in_guaranteed _ViewInputs, @guaranteed @escaping @callee_guaranteed (@in_guaranteed _ViewInputs) -> (@out _ViewOutputs)) -> (@out _ViewOutputs?) + 28 (<compiler-generated>:0)
+43  SwiftUICore                   	0x00000001e99f11dc closure #1 in closure #1 in _ViewList_Elements.makeAllElements(inputs:indirectMap:body:) + 80 (ViewList.swift:905)
+44  SwiftUICore                   	0x00000001e99f515c UnaryElements.makeElements(from:inputs:indirectMap:body:) + 400 (ViewList.swift:1755)
+45  SwiftUICore                   	0x00000001e99f86e4 SubgraphElements.makeElements(from:inputs:indirectMap:body:) + 208 (ViewList.swift:2375)
+46  SwiftUICore                   	0x00000001e9997684 DynamicLayoutViewAdaptor.makeItemLayout(item:uniqueId:inputs:containerInfo:containerInputs:) + 1052 (DynamicLayoutView.swift:185)
+47  SwiftUICore                   	0x00000001e95a190c specialized closure #3 in DynamicContainerInfo.makeItem(_:uniqueId:container:disableTransitions:) + 440 (<compiler-generated>:0)
+48  SwiftUICore                   	0x00000001e95a16bc specialized DynamicContainerInfo.makeItem(_:uniqueId:container:disableTransitions:) + 448 (DynamicContainer.swift:604)
+49  SwiftUICore                   	0x00000001e95a0c74 specialized closure #1 in DynamicContainerInfo.updateItems(disableTransitions:) + 152 (DynamicContainer.swift:520)
+50  SwiftUICore                   	0x00000001e9997240 closure #1 in DynamicLayoutViewAdaptor.foreachItem(items:_:) + 128 (DynamicLayoutView.swift:161)
+51  SwiftUICore                   	0x00000001e99ef328 _ViewList_Node.applySublists(from:style:transform:to:) + 636 (ViewList.swift:596)
+52  SwiftUICore                   	0x00000001e99f9be8 partial apply for closure #1 in _ViewList_Node.applySublists(from:style:transform:to:) + 56
+53  SwiftUICore                   	0x00000001e99f47a0 BaseViewList.applyNodes(from:style:list:transform:to:) + 300 (ViewList.swift:1621)
+54  SwiftUICore                   	0x00000001e9c17344 DynamicViewList.WrappedList.applyNodes(from:style:list:transform:to:) + 212 (DynamicView.swift:298)
+55  SwiftUICore                   	0x00000001e99eefb4 _ViewList_Group.applyNodes(from:style:transform:to:) + 268 (ViewList.swift:1863)
+56  SwiftUICore                   	0x00000001e99ef21c _ViewList_Node.applySublists(from:style:transform:to:) + 368 (ViewList.swift:598)
+57  SwiftUICore                   	0x00000001e99f9be8 partial apply for closure #1 in _ViewList_Node.applySublists(from:style:transform:to:) + 56
+58  SwiftUICore                   	0x00000001e99f5c64 protocol witness for ViewList.applyNodes(from:style:list:transform:to:) in conformance _ViewList_Group + 100 (<compiler-generated>:1850)
+59  SwiftUICore                   	0x00000001e99f01c4 ViewList.applySublists(from:style:list:to:) + 136 (ViewList.swift:678)
+60  SwiftUICore                   	0x00000001e99ec798 ViewList.applySublists(from:list:to:) + 60 (ViewList.swift:687)
+61  SwiftUICore                   	0x00000001e95a04d4 specialized DynamicContainerInfo.updateItems(disableTransitions:) + 348 (DynamicContainer.swift:454)
+62  SwiftUICore                   	0x00000001e959f644 specialized DynamicContainerInfo.updateValue() + 488 (DynamicContainer.swift:312)
+63  SwiftUICore                   	0x00000001e95c2c20 specialized implicit closure #1 in closure #1 in closure #1 in Attribute.init<A>(_:) + 24 (<compiler-generated>:0)
+64  AttributeGraph                	0x00000001b3eb9728 AG::Graph::UpdateStack::update() + 524 (ag-graph-update.cc:583)
+65  AttributeGraph                	0x00000001b3eb9f94 AG::Graph::update_attribute(AG::data::ptr<AG::Node>, unsigned int) + 420 (ag-graph-update.cc:712)
+66  AttributeGraph                	0x00000001b3ec211c AG::Graph::input_value_ref_slow(AG::data::ptr<AG::Node>, AG::AttributeID, unsigned int, unsigned int, AGSwiftMetadata const*, unsigned char&, long) + 712 (ag-graph.cc:1511)
+67  AttributeGraph                	0x00000001b3ed8b68 AGGraphGetValue + 228 (AGGraph.mm:742)
+68  SwiftUICore                   	0x00000001e9999a1c DynamicLayoutComputer.containerInfo.getter + 88 (DynamicLayoutView.swift:0)
+69  SwiftUICore                   	0x00000001e9999bb8 DynamicLayoutComputer.updateValue() + 320 (DynamicLayoutView.swift:477)
+70  SwiftUICore                   	0x00000001e997c998 partial apply for implicit closure #1 in closure #1 in closure #1 in Attribute.init<A>(_:) + 32 (<compiler-generated>:0)
+71  AttributeGraph                	0x00000001b3eb9728 AG::Graph::UpdateStack::update() + 524 (ag-graph-update.cc:583)
+72  AttributeGraph                	0x00000001b3eb9f94 AG::Graph::update_attribute(AG::data::ptr<AG::Node>, unsigned int) + 420 (ag-graph-update.cc:712)
+73  AttributeGraph                	0x00000001b3ec1f30 AG::Graph::input_value_ref_slow(AG::data::ptr<AG::Node>, AG::AttributeID, unsigned int, unsigned int, AGSwiftMetadata const*, unsigned char&, long) + 220 (ag-graph.cc:1477)
+74  AttributeGraph                	0x00000001b3ed892c AGGraphGetInputValue + 248 (AGGraph.mm:724)
+75  SwiftUICore                   	0x00000001e97c8ba4 LayoutProxy.size(in:) + 120 (LayoutProxy.swift:89)
+76  SwiftUICore                   	0x00000001e94e1874 <deduplicated_symbol> + 80
+77  SwiftUICore                   	0x00000001e9966cd8 UnaryLayoutEngine.sizeThatFits(_:) + 836
+78  SwiftUICore                   	0x00000001e9966920 protocol witness for LayoutEngine.sizeThatFits(_:) in conformance UnaryLayoutEngine<A> + 16 (<compiler-generated>:0)
+79  SwiftUICore                   	0x00000001e9c09ad0 LayoutEngineBox.sizeThatFits(_:) + 144 (LayoutComputer.swift:322)
+80  SwiftUICore                   	0x00000001e97c990c LayoutProxy.dimensions(in:) + 256 (LayoutProxy.swift:106)
+81  SwiftUICore                   	0x00000001e9508be0 partial apply for closure #3 in _ZStackLayout.sizeThatFits(proposal:subviews:cache:) + 80 (<compiler-generated>:0)
+82  SwiftUICore                   	0x00000001e94e29c4 specialized Sequence.reduce<A>(_:_:) + 344 (<compiler-generated>:0)
+83  SwiftUICore                   	0x00000001e94e3ef0 _ZStackLayout.sizeThatFits(proposal:subviews:cache:) + 500 (ZStack.swift:189)
+84  SwiftUICore                   	0x00000001e99a22f8 closure #1 in ViewLayoutEngine.sizeThatFits(_:) + 304 (Layout.swift:1962)
+85  SwiftUICore                   	0x00000001e99a2070 ViewLayoutEngine.sizeThatFits(_:) + 500 (Layout.swift:1961)
+86  SwiftUICore                   	0x00000001e9c09ad0 LayoutEngineBox.sizeThatFits(_:) + 144 (LayoutComputer.swift:322)
+87  SwiftUICore                   	0x00000001e97c990c LayoutProxy.dimensions(in:) + 256 (LayoutProxy.swift:106)
+88  SwiftUICore                   	0x00000001e9508be0 partial apply for closure #3 in _ZStackLayout.sizeThatFits(proposal:subviews:cache:) + 80 (<compiler-generated>:0)
+89  SwiftUICore                   	0x00000001e94e29c4 specialized Sequence.reduce<A>(_:_:) + 344 (<compiler-generated>:0)
+90  SwiftUICore                   	0x00000001e94e3ef0 _ZStackLayout.sizeThatFits(proposal:subviews:cache:) + 500 (ZStack.swift:189)
+91  SwiftUICore                   	0x00000001e99a22f8 closure #1 in ViewLayoutEngine.sizeThatFits(_:) + 304 (Layout.swift:1962)
+92  SwiftUICore                   	0x00000001e99a2070 ViewLayoutEngine.sizeThatFits(_:) + 500 (Layout.swift:1961)
+93  SwiftUICore                   	0x00000001e9c09ad0 LayoutEngineBox.sizeThatFits(_:) + 144 (LayoutComputer.swift:322)
+94  SwiftUICore                   	0x00000001e97c990c LayoutProxy.dimensions(in:) + 256 (LayoutProxy.swift:106)
+95  SwiftUICore                   	0x00000001e9508be0 partial apply for closure #3 in _ZStackLayout.sizeThatFits(proposal:subviews:cache:) + 80 (<compiler-generated>:0)
+96  SwiftUICore                   	0x00000001e94e29c4 specialized Sequence.reduce<A>(_:_:) + 344 (<compiler-generated>:0)
+97  SwiftUICore                   	0x00000001e94e3ef0 _ZStackLayout.sizeThatFits(proposal:subviews:cache:) + 500 (ZStack.swift:189)
+98  SwiftUICore                   	0x00000001e99a22f8 closure #1 in ViewLayoutEngine.sizeThatFits(_:) + 304 (Layout.swift:1962)
+99  SwiftUICore                   	0x00000001e99a2070 ViewLayoutEngine.sizeThatFits(_:) + 500 (Layout.swift:1961)
+100 SwiftUICore                   	0x00000001e9c09ad0 LayoutEngineBox.sizeThatFits(_:) + 144 (LayoutComputer.swift:322)
+101 SwiftUICore                   	0x00000001e97c8c28 LayoutProxy.size(in:) + 252 (LayoutProxy.swift:89)
+102 SwiftUICore                   	0x00000001e9716288 _PaddingLayout.sizeThatFits(in:context:child:) + 192 (PaddingLayout.swift:47)
+103 SwiftUICore                   	0x00000001e9716ddc protocol witness for UnaryLayout.sizeThatFits(in:context:child:) in conformance _PaddingLayout + 44 (<compiler-generated>:0)
+104 SwiftUICore                   	0x00000001e9966cd8 UnaryLayoutEngine.sizeThatFits(_:) + 836
+105 SwiftUICore                   	0x00000001e9966920 protocol witness for LayoutEngine.sizeThatFits(_:) in conformance UnaryLayoutEngine<A> + 16 (<compiler-generated>:0)
+106 SwiftUICore                   	0x00000001e9c09ad0 LayoutEngineBox.sizeThatFits(_:) + 144 (LayoutComputer.swift:322)
+107 SwiftUICore                   	0x00000001e977ae7c SecondaryLayerGeometryQuery.value.getter + 632 (OverlayModifier.swift:530)
+108 SwiftUICore                   	0x00000001e9971580 specialized implicit closure #1 in closure #1 in closure #1 in Attribute.init<A>(_:) + 64 (<compiler-generated>:0)
+109 AttributeGraph                	0x00000001b3eb9728 AG::Graph::UpdateStack::update() + 524 (ag-graph-update.cc:583)
+110 AttributeGraph                	0x00000001b3eb9f94 AG::Graph::update_attribute(AG::data::ptr<AG::Node>, unsigned int) + 420 (ag-graph-update.cc:712)
+111 AttributeGraph                	0x00000001b3ec211c AG::Graph::input_value_ref_slow(AG::data::ptr<AG::Node>, AG::AttributeID, unsigned int, unsigned int, AGSwiftMetadata const*, unsigned char&, long) + 712 (ag-graph.cc:1511)
+112 AttributeGraph                	0x00000001b3ed8b68 AGGraphGetValue + 228 (AGGraph.mm:742)
+113 SwiftUICore                   	0x00000001e9963754 specialized UnaryChildGeometry.value.getter + 60 (UnaryLayoutView.swift:191)
+114 SwiftUICore                   	0x00000001e9974ad8 specialized implicit closure #1 in closure #1 in closure #1 in Attribute.init<A>(_:) + 52
+115 AttributeGraph                	0x00000001b3eb9728 AG::Graph::UpdateStack::update() + 524 (ag-graph-update.cc:583)
+116 AttributeGraph                	0x00000001b3eb9f94 AG::Graph::update_attribute(AG::data::ptr<AG::Node>, unsigned int) + 420 (ag-graph-update.cc:712)
+117 AttributeGraph                	0x00000001b3ec211c AG::Graph::input_value_ref_slow(AG::data::ptr<AG::Node>, AG::AttributeID, unsigned int, unsigned int, AGSwiftMetadata const*, unsigned char&, long) + 712 (ag-graph.cc:1511)
+118 AttributeGraph                	0x00000001b3ed8b68 AGGraphGetValue + 228 (AGGraph.mm:742)
+119 SwiftUICore                   	0x00000001e998a848 LayoutChildGeometries.value.getter + 84 (LayoutView.swift:101)
+120 SwiftUICore                   	0x00000001e99774fc specialized implicit closure #1 in closure #1 in closure #1 in Attribute.init<A>(_:) + 60 (<compiler-generated>:0)
+121 AttributeGraph                	0x00000001b3eb9728 AG::Graph::UpdateStack::update() + 524 (ag-graph-update.cc:583)
+122 AttributeGraph                	0x00000001b3eb9f94 AG::Graph::update_attribute(AG::data::ptr<AG::Node>, unsigned int) + 420 (ag-graph-update.cc:712)
+123 AttributeGraph                	0x00000001b3ec211c AG::Graph::input_value_ref_slow(AG::data::ptr<AG::Node>, AG::AttributeID, unsigned int, unsigned int, AGSwiftMetadata const*, unsigned char&, long) + 712 (ag-graph.cc:1511)
+124 AttributeGraph                	0x00000001b3ed8b68 AGGraphGetValue + 228 (AGGraph.mm:742)
+125 SwiftUICore                   	0x00000001e9999868 DynamicLayoutViewChildGeometry.updateValue() + 260 (DynamicLayoutView.swift:414)
+126 SwiftUICore                   	0x00000001e95c2c68 specialized implicit closure #1 in closure #1 in closure #1 in Attribute.init<A>(_:) + 24 (<compiler-generated>:0)
+127 AttributeGraph                	0x00000001b3eb9728 AG::Graph::UpdateStack::update() + 524 (ag-graph-update.cc:583)
+128 AttributeGraph                	0x00000001b3eb9f94 AG::Graph::update_attribute(AG::data::ptr<AG::Node>, unsigned int) + 420 (ag-graph-update.cc:712)
+129 AttributeGraph                	0x00000001b3ec211c AG::Graph::input_value_ref_slow(AG::data::ptr<AG::Node>, AG::AttributeID, unsigned int, unsigned int, AGSwiftMetadata const*, unsigned char&, long) + 712 (ag-graph.cc:1511)
+130 AttributeGraph                	0x00000001b3ed8b68 AGGraphGetValue + 228 (AGGraph.mm:742)
+131 SwiftUICore                   	0x00000001e9b6a86c AnimatableFrameAttribute.updateValue() + 76 (AnimatableAttribute.swift:68)
+132 SwiftUICore                   	0x00000001e95c2324 specialized implicit closure #1 in closure #1 in closure #1 in Attribute.init<A>(_:) + 24 (<compiler-generated>:0)
+133 AttributeGraph                	0x00000001b3eb9728 AG::Graph::UpdateStack::update() + 524 (ag-graph-update.cc:583)
+134 AttributeGraph                	0x00000001b3eb9f94 AG::Graph::update_attribute(AG::data::ptr<AG::Node>, unsigned int) + 420 (ag-graph-update.cc:712)
+135 AttributeGraph                	0x00000001b3ec7fd4 AG::Subgraph::update(unsigned int) + 848 (ag-subgraph.cc:759)
+136 SwiftUICore                   	0x00000001e9ad1298 specialized GraphHost.runTransaction(_:do:id:) + 328 (:-1)
+137 SwiftUICore                   	0x00000001e9ac0e78 closure #1 in closure #1 in closure #1 in closure #1 in GraphDelegate.beginTransaction() + 180 (GraphHost.swift:35)
+138 SwiftUICore                   	0x00000001e9e92fe0 partial apply for closure #1 in ViewGraphDelegate.updateGraph<A>(body:) + 28 (<compiler-generated>:0)
+139 SwiftUICore                   	0x00000001e9e754f8 ViewRendererHost.updateViewGraph<A>(body:) + 120 (ViewRendererHost.swift:92)
+140 SwiftUICore                   	0x00000001e9e7b1c0 ViewGraphDelegate.updateGraph<A>(body:) + 84 (ViewGraph.swift:28)
+141 SwiftUICore                   	0x00000001e9ac0da4 closure #1 in closure #1 in closure #1 in GraphDelegate.beginTransaction() + 140 (GraphHost.swift:35)
+142 SwiftUICore                   	0x00000001e9ac0ccc closure #1 in closure #1 in GraphDelegate.beginTransaction() + 88 (GraphHost.swift:34)
+143 SwiftUICore                   	0x00000001e99c360c <deduplicated_symbol> + 28
+144 SwiftUICore                   	0x00000001e9dfb55c specialized closure #1 in static NSRunLoop.addObserver(_:) + 120 (RunLoopUtils.swift:21)
+145 CoreFoundation                	0x0000000182a29e28 __CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ + 36
+146 CoreFoundation                	0x0000000182a29d10 __CFRunLoopDoObservers + 536
+147 CoreFoundation                	0x0000000182a28a34 CFRunLoopRunSpecific + 648
+148 HIToolbox                     	0x000000018e4ca27c RunCurrentEventLoopInMode + 324 (EventLoop.c:455)
+149 HIToolbox                     	0x000000018e4cd4e8 ReceiveNextEventCommon + 676 (EventBlocking.c:438)
+150 HIToolbox                     	0x000000018e658484 _BlockUntilNextEventMatchingListInModeWithFilter + 76 (EventBlocking.c:176)
+151 AppKit                        	0x0000000186949a34 _DPSNextEvent + 684
+152 AppKit                        	0x00000001872e85cc -[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] + 688
+153 AppKit                        	0x000000018693cbe4 -[NSApplication run] + 480
+154 AppKit                        	0x00000001869132dc NSApplicationMain + 880
+155 SwiftUI                       	0x00000001b27cf878 specialized runApp(_:) + 160 (:-1)
+156 SwiftUI                       	0x00000001b2c2d658 runApp<A>(_:) + 108 (AppKitApp.swift:19)
+157 SwiftUI                       	0x00000001b2f8e5c0 static App.main() + 224 (App.swift:136)
+158 BUSY                          	0x0000000100259540 static BusyMacApp.$main() + 28 (BusyMacApp.swift:0)
+159 BUSY                          	0x0000000100259540 main + 40
+160 dyld                          	0x000000018259eb98 start + 6076
+
+Thread 1:
+0   libsystem_pthread.dylib       	0x000000018293ab6c start_wqthread + 0 (:-1)
+
+Thread 2:
+0   libsystem_pthread.dylib       	0x000000018293ab6c start_wqthread + 0 (:-1)
+
+Thread 3:
+0   libsystem_pthread.dylib       	0x000000018293ab6c start_wqthread + 0 (:-1)
+
+Thread 4:
+0   libsystem_kernel.dylib        	0x00000001829013cc __psynch_cvwait + 8
+1   libsystem_pthread.dylib       	0x000000018294009c _pthread_cond_wait + 984 (pthread_cond.c:862)
+2   libc++.1.dylib                	0x0000000182870300 std::__1::condition_variable::__do_timed_wait(std::__1::unique_lock<std::__1::mutex>&, std::__1::chrono::time_point<std::__1::chrono::system_clock, std::__1::chrono::duration<long long, std::__1::r... + 104 (condition_variable.cpp:54)
+3   BusyLibKMP                    	0x000000010393dae4 void kotlin::RepeatedTimer<kotlin::steady_clock>::Run<kotlin::gcScheduler::internal::GCSchedulerDataAdaptive<kotlin::steady_clock>::GCSchedulerDataAdaptive(kotlin::gcScheduler::GCSchedulerConfig&, ... + 256
+4   BusyLibKMP                    	0x000000010393de74 void* std::__1::__thread_proxy[abi:ne200100]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, void (*)(kotlin::ScopedThread::att... + 124
+5   libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+6   libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 5:
+0   libsystem_kernel.dylib        	0x00000001828fdc88 swtch_pri + 8
+1   libsystem_pthread.dylib       	0x000000018293cb98 cthread_yield + 36 (pthread.c:2314)
+2   BusyLibKMP                    	0x0000000103939a0c kotlin::gc::internal::MainGCThread<kotlin::gc::internal::PmcsGCTraits>::PerformFullGC(long long) + 952
+3   BusyLibKMP                    	0x0000000103939410 std::__1::invoke_result<kotlin::gc::internal::MainGCThread<kotlin::gc::internal::PmcsGCTraits>::MainGCThread(GCStateHolder&, kotlin::alloc::Allocator&, kotlin::gcScheduler::GCScheduler&, kotlin::gc... + 268
+4   BusyLibKMP                    	0x0000000103939518 void* std::__1::__thread_proxy[abi:ne200100]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, void (*)(kotlin::ScopedThread::att... + 116
+5   libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+6   libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 6:
+0   libsystem_kernel.dylib        	0x00000001829013cc __psynch_cvwait + 8
+1   libsystem_pthread.dylib       	0x000000018294009c _pthread_cond_wait + 984 (pthread_cond.c:862)
+2   libc++.1.dylib                	0x0000000182870268 std::__1::condition_variable::wait(std::__1::unique_lock<std::__1::mutex>&) + 32 (condition_variable.cpp:30)
+3   BusyLibKMP                    	0x0000000103931824 kotlin::gcScheduler::internal::MutatorAssists::ThreadData::safePoint() + 132
+4   BusyLibKMP                    	0x000000010393151c (anonymous namespace)::safePointActionImpl(kotlin::mm::ThreadData&) + 64
+5   BusyLibKMP                    	0x0000000103932294 (anonymous namespace)::slowPath(kotlin::mm::ThreadData&) + 28
+6   BusyLibKMP                    	0x0000000103950abc Worker::processQueueElement(bool) + 832
+7   BusyLibKMP                    	0x00000001039506cc (anonymous namespace)::workerRoutine(void*) + 120
+8   libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+9   libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 7:
+0   libsystem_pthread.dylib       	0x000000018293ab6c start_wqthread + 0 (:-1)
+
+Thread 8:
+0   libsystem_pthread.dylib       	0x000000018293ab6c start_wqthread + 0 (:-1)
+
+Thread 9:
+0   libsystem_pthread.dylib       	0x000000018293ab6c start_wqthread + 0 (:-1)
+
+Thread 10:
+0   libsystem_pthread.dylib       	0x000000018293ab6c start_wqthread + 0 (:-1)
+
+Thread 11:
+0   libsystem_kernel.dylib        	0x00000001829013cc __psynch_cvwait + 8
+1   libsystem_pthread.dylib       	0x000000018294009c _pthread_cond_wait + 984 (pthread_cond.c:862)
+2   BusyLibKMP                    	0x0000000103951948 (anonymous namespace)::waitInNativeState(_opaque_pthread_cond_t*, _opaque_pthread_mutex_t*, unsigned long long, unsigned long long*) + 168
+3   BusyLibKMP                    	0x0000000103326dd4 kfun:kotlin.native.concurrent.Worker#park(kotlin.Long;kotlin.Boolean){}kotlin.Boolean + 104 (Worker.kt:165)
+4   BusyLibKMP                    	0x0000000103326dd4 kfun:kotlinx.coroutines.BlockingCoroutine.joinBlocking#internal + 696 (Builders.kt:137)
+5   BusyLibKMP                    	0x0000000103326dd4 kfun:kotlinx.coroutines#runBlocking(kotlin.coroutines.CoroutineContext;kotlin.coroutines.SuspendFunction1<kotlinx.coroutines.CoroutineScope,0:0>){0§<kotlin.Any?>}0:0 + 2056 (Builders.kt:70)
+6   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines#runBlocking$default(kotlin.coroutines.CoroutineContext?;kotlin.coroutines.SuspendFunction1<kotlinx.coroutines.CoroutineScope,0:0>;kotlin.Int){0§<kotlin.Any?>}0:0 + 16 (Builders.kt:47)
+7   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines.MultiWorkerDispatcher.workerRunLoop#internal + 156 (MultithreadedDispatchers.kt:102)
+8   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines.MultiWorkerDispatcher.MultiWorkerDispatcher$1.MultiWorkerDispatcher$1$invoke$$inlined$apply$1.invoke#internal + 164 (MultithreadedDispatchers.kt:86)
+9   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines.MultiWorkerDispatcher.MultiWorkerDispatcher$1.MultiWorkerDispatcher$1$invoke$$inlined$apply$1.$<bridge-DN>invoke(){}#internal + 212 (MultithreadedDispatchers.kt:86)
+10  BusyLibKMP                    	0x0000000103950cc4 Worker::processQueueElement(bool) + 1352
+11  BusyLibKMP                    	0x00000001039506cc (anonymous namespace)::workerRoutine(void*) + 120
+12  libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+13  libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 12:
+0   libsystem_kernel.dylib        	0x00000001829013cc __psynch_cvwait + 8
+1   libsystem_pthread.dylib       	0x000000018294009c _pthread_cond_wait + 984 (pthread_cond.c:862)
+2   BusyLibKMP                    	0x0000000103951948 (anonymous namespace)::waitInNativeState(_opaque_pthread_cond_t*, _opaque_pthread_mutex_t*, unsigned long long, unsigned long long*) + 168
+3   BusyLibKMP                    	0x0000000103326dd4 kfun:kotlin.native.concurrent.Worker#park(kotlin.Long;kotlin.Boolean){}kotlin.Boolean + 104 (Worker.kt:165)
+4   BusyLibKMP                    	0x0000000103326dd4 kfun:kotlinx.coroutines.BlockingCoroutine.joinBlocking#internal + 696 (Builders.kt:137)
+5   BusyLibKMP                    	0x0000000103326dd4 kfun:kotlinx.coroutines#runBlocking(kotlin.coroutines.CoroutineContext;kotlin.coroutines.SuspendFunction1<kotlinx.coroutines.CoroutineScope,0:0>){0§<kotlin.Any?>}0:0 + 2056 (Builders.kt:70)
+6   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines#runBlocking$default(kotlin.coroutines.CoroutineContext?;kotlin.coroutines.SuspendFunction1<kotlinx.coroutines.CoroutineScope,0:0>;kotlin.Int){0§<kotlin.Any?>}0:0 + 16 (Builders.kt:47)
+7   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines.MultiWorkerDispatcher.workerRunLoop#internal + 156 (MultithreadedDispatchers.kt:102)
+8   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines.MultiWorkerDispatcher.MultiWorkerDispatcher$1.MultiWorkerDispatcher$1$invoke$$inlined$apply$1.invoke#internal + 164 (MultithreadedDispatchers.kt:86)
+9   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines.MultiWorkerDispatcher.MultiWorkerDispatcher$1.MultiWorkerDispatcher$1$invoke$$inlined$apply$1.$<bridge-DN>invoke(){}#internal + 212 (MultithreadedDispatchers.kt:86)
+10  BusyLibKMP                    	0x0000000103950cc4 Worker::processQueueElement(bool) + 1352
+11  BusyLibKMP                    	0x00000001039506cc (anonymous namespace)::workerRoutine(void*) + 120
+12  libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+13  libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 13:
+0   libsystem_kernel.dylib        	0x00000001829013cc __psynch_cvwait + 8
+1   libsystem_pthread.dylib       	0x000000018294009c _pthread_cond_wait + 984 (pthread_cond.c:862)
+2   BusyLibKMP                    	0x0000000103951948 (anonymous namespace)::waitInNativeState(_opaque_pthread_cond_t*, _opaque_pthread_mutex_t*, unsigned long long, unsigned long long*) + 168
+3   BusyLibKMP                    	0x0000000103326dd4 kfun:kotlin.native.concurrent.Worker#park(kotlin.Long;kotlin.Boolean){}kotlin.Boolean + 104 (Worker.kt:165)
+4   BusyLibKMP                    	0x0000000103326dd4 kfun:kotlinx.coroutines.BlockingCoroutine.joinBlocking#internal + 696 (Builders.kt:137)
+5   BusyLibKMP                    	0x0000000103326dd4 kfun:kotlinx.coroutines#runBlocking(kotlin.coroutines.CoroutineContext;kotlin.coroutines.SuspendFunction1<kotlinx.coroutines.CoroutineScope,0:0>){0§<kotlin.Any?>}0:0 + 2056 (Builders.kt:70)
+6   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines#runBlocking$default(kotlin.coroutines.CoroutineContext?;kotlin.coroutines.SuspendFunction1<kotlinx.coroutines.CoroutineScope,0:0>;kotlin.Int){0§<kotlin.Any?>}0:0 + 16 (Builders.kt:47)
+7   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines.MultiWorkerDispatcher.workerRunLoop#internal + 156 (MultithreadedDispatchers.kt:102)
+8   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines.MultiWorkerDispatcher.MultiWorkerDispatcher$1.MultiWorkerDispatcher$1$invoke$$inlined$apply$1.invoke#internal + 164 (MultithreadedDispatchers.kt:86)
+9   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines.MultiWorkerDispatcher.MultiWorkerDispatcher$1.MultiWorkerDispatcher$1$invoke$$inlined$apply$1.$<bridge-DN>invoke(){}#internal + 212 (MultithreadedDispatchers.kt:86)
+10  BusyLibKMP                    	0x0000000103950cc4 Worker::processQueueElement(bool) + 1352
+11  BusyLibKMP                    	0x00000001039506cc (anonymous namespace)::workerRoutine(void*) + 120
+12  libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+13  libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 14:
+0   libsystem_kernel.dylib        	0x00000001829013cc __psynch_cvwait + 8
+1   libsystem_pthread.dylib       	0x000000018294009c _pthread_cond_wait + 984 (pthread_cond.c:862)
+2   BusyLibKMP                    	0x0000000103951948 (anonymous namespace)::waitInNativeState(_opaque_pthread_cond_t*, _opaque_pthread_mutex_t*, unsigned long long, unsigned long long*) + 168
+3   BusyLibKMP                    	0x0000000103326dd4 kfun:kotlin.native.concurrent.Worker#park(kotlin.Long;kotlin.Boolean){}kotlin.Boolean + 104 (Worker.kt:165)
+4   BusyLibKMP                    	0x0000000103326dd4 kfun:kotlinx.coroutines.BlockingCoroutine.joinBlocking#internal + 696 (Builders.kt:137)
+5   BusyLibKMP                    	0x0000000103326dd4 kfun:kotlinx.coroutines#runBlocking(kotlin.coroutines.CoroutineContext;kotlin.coroutines.SuspendFunction1<kotlinx.coroutines.CoroutineScope,0:0>){0§<kotlin.Any?>}0:0 + 2056 (Builders.kt:70)
+6   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines#runBlocking$default(kotlin.coroutines.CoroutineContext?;kotlin.coroutines.SuspendFunction1<kotlinx.coroutines.CoroutineScope,0:0>;kotlin.Int){0§<kotlin.Any?>}0:0 + 16 (Builders.kt:47)
+7   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines.MultiWorkerDispatcher.workerRunLoop#internal + 156 (MultithreadedDispatchers.kt:102)
+8   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines.MultiWorkerDispatcher.MultiWorkerDispatcher$1.MultiWorkerDispatcher$1$invoke$$inlined$apply$1.invoke#internal + 164 (MultithreadedDispatchers.kt:86)
+9   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines.MultiWorkerDispatcher.MultiWorkerDispatcher$1.MultiWorkerDispatcher$1$invoke$$inlined$apply$1.$<bridge-DN>invoke(){}#internal + 212 (MultithreadedDispatchers.kt:86)
+10  BusyLibKMP                    	0x0000000103950cc4 Worker::processQueueElement(bool) + 1352
+11  BusyLibKMP                    	0x00000001039506cc (anonymous namespace)::workerRoutine(void*) + 120
+12  libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+13  libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 15:
+0   libsystem_kernel.dylib        	0x00000001829013cc __psynch_cvwait + 8
+1   libsystem_pthread.dylib       	0x000000018294009c _pthread_cond_wait + 984 (pthread_cond.c:862)
+2   BusyLibKMP                    	0x0000000103951948 (anonymous namespace)::waitInNativeState(_opaque_pthread_cond_t*, _opaque_pthread_mutex_t*, unsigned long long, unsigned long long*) + 168
+3   BusyLibKMP                    	0x0000000103326dd4 kfun:kotlin.native.concurrent.Worker#park(kotlin.Long;kotlin.Boolean){}kotlin.Boolean + 104 (Worker.kt:165)
+4   BusyLibKMP                    	0x0000000103326dd4 kfun:kotlinx.coroutines.BlockingCoroutine.joinBlocking#internal + 696 (Builders.kt:137)
+5   BusyLibKMP                    	0x0000000103326dd4 kfun:kotlinx.coroutines#runBlocking(kotlin.coroutines.CoroutineContext;kotlin.coroutines.SuspendFunction1<kotlinx.coroutines.CoroutineScope,0:0>){0§<kotlin.Any?>}0:0 + 2056 (Builders.kt:70)
+6   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines#runBlocking$default(kotlin.coroutines.CoroutineContext?;kotlin.coroutines.SuspendFunction1<kotlinx.coroutines.CoroutineScope,0:0>;kotlin.Int){0§<kotlin.Any?>}0:0 + 16 (Builders.kt:47)
+7   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines.MultiWorkerDispatcher.workerRunLoop#internal + 156 (MultithreadedDispatchers.kt:102)
+8   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines.MultiWorkerDispatcher.MultiWorkerDispatcher$1.MultiWorkerDispatcher$1$invoke$$inlined$apply$1.invoke#internal + 164 (MultithreadedDispatchers.kt:86)
+9   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines.MultiWorkerDispatcher.MultiWorkerDispatcher$1.MultiWorkerDispatcher$1$invoke$$inlined$apply$1.$<bridge-DN>invoke(){}#internal + 212 (MultithreadedDispatchers.kt:86)
+10  BusyLibKMP                    	0x0000000103950cc4 Worker::processQueueElement(bool) + 1352
+11  BusyLibKMP                    	0x00000001039506cc (anonymous namespace)::workerRoutine(void*) + 120
+12  libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+13  libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 16:
+0   libsystem_kernel.dylib        	0x00000001829013cc __psynch_cvwait + 8
+1   libsystem_pthread.dylib       	0x000000018294009c _pthread_cond_wait + 984 (pthread_cond.c:862)
+2   BusyLibKMP                    	0x0000000103951948 (anonymous namespace)::waitInNativeState(_opaque_pthread_cond_t*, _opaque_pthread_mutex_t*, unsigned long long, unsigned long long*) + 168
+3   BusyLibKMP                    	0x0000000103326dd4 kfun:kotlin.native.concurrent.Worker#park(kotlin.Long;kotlin.Boolean){}kotlin.Boolean + 104 (Worker.kt:165)
+4   BusyLibKMP                    	0x0000000103326dd4 kfun:kotlinx.coroutines.BlockingCoroutine.joinBlocking#internal + 696 (Builders.kt:137)
+5   BusyLibKMP                    	0x0000000103326dd4 kfun:kotlinx.coroutines#runBlocking(kotlin.coroutines.CoroutineContext;kotlin.coroutines.SuspendFunction1<kotlinx.coroutines.CoroutineScope,0:0>){0§<kotlin.Any?>}0:0 + 2056 (Builders.kt:70)
+6   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines#runBlocking$default(kotlin.coroutines.CoroutineContext?;kotlin.coroutines.SuspendFunction1<kotlinx.coroutines.CoroutineScope,0:0>;kotlin.Int){0§<kotlin.Any?>}0:0 + 16 (Builders.kt:47)
+7   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines.MultiWorkerDispatcher.workerRunLoop#internal + 156 (MultithreadedDispatchers.kt:102)
+8   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines.MultiWorkerDispatcher.MultiWorkerDispatcher$1.MultiWorkerDispatcher$1$invoke$$inlined$apply$1.invoke#internal + 164 (MultithreadedDispatchers.kt:86)
+9   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines.MultiWorkerDispatcher.MultiWorkerDispatcher$1.MultiWorkerDispatcher$1$invoke$$inlined$apply$1.$<bridge-DN>invoke(){}#internal + 212 (MultithreadedDispatchers.kt:86)
+10  BusyLibKMP                    	0x0000000103950cc4 Worker::processQueueElement(bool) + 1352
+11  BusyLibKMP                    	0x00000001039506cc (anonymous namespace)::workerRoutine(void*) + 120
+12  libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+13  libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 17:
+0   libsystem_kernel.dylib        	0x00000001829013cc __psynch_cvwait + 8
+1   libsystem_pthread.dylib       	0x000000018294009c _pthread_cond_wait + 984 (pthread_cond.c:862)
+2   BusyLibKMP                    	0x0000000103951948 (anonymous namespace)::waitInNativeState(_opaque_pthread_cond_t*, _opaque_pthread_mutex_t*, unsigned long long, unsigned long long*) + 168
+3   BusyLibKMP                    	0x0000000103326dd4 kfun:kotlin.native.concurrent.Worker#park(kotlin.Long;kotlin.Boolean){}kotlin.Boolean + 104 (Worker.kt:165)
+4   BusyLibKMP                    	0x0000000103326dd4 kfun:kotlinx.coroutines.BlockingCoroutine.joinBlocking#internal + 696 (Builders.kt:137)
+5   BusyLibKMP                    	0x0000000103326dd4 kfun:kotlinx.coroutines#runBlocking(kotlin.coroutines.CoroutineContext;kotlin.coroutines.SuspendFunction1<kotlinx.coroutines.CoroutineScope,0:0>){0§<kotlin.Any?>}0:0 + 2056 (Builders.kt:70)
+6   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines#runBlocking$default(kotlin.coroutines.CoroutineContext?;kotlin.coroutines.SuspendFunction1<kotlinx.coroutines.CoroutineScope,0:0>;kotlin.Int){0§<kotlin.Any?>}0:0 + 16 (Builders.kt:47)
+7   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines.MultiWorkerDispatcher.workerRunLoop#internal + 156 (MultithreadedDispatchers.kt:102)
+8   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines.MultiWorkerDispatcher.MultiWorkerDispatcher$1.MultiWorkerDispatcher$1$invoke$$inlined$apply$1.invoke#internal + 164 (MultithreadedDispatchers.kt:86)
+9   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines.MultiWorkerDispatcher.MultiWorkerDispatcher$1.MultiWorkerDispatcher$1$invoke$$inlined$apply$1.$<bridge-DN>invoke(){}#internal + 212 (MultithreadedDispatchers.kt:86)
+10  BusyLibKMP                    	0x0000000103950cc4 Worker::processQueueElement(bool) + 1352
+11  BusyLibKMP                    	0x00000001039506cc (anonymous namespace)::workerRoutine(void*) + 120
+12  libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+13  libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 18:
+0   libsystem_kernel.dylib        	0x00000001829013cc __psynch_cvwait + 8
+1   libsystem_pthread.dylib       	0x000000018294009c _pthread_cond_wait + 984 (pthread_cond.c:862)
+2   BusyLibKMP                    	0x0000000103951948 (anonymous namespace)::waitInNativeState(_opaque_pthread_cond_t*, _opaque_pthread_mutex_t*, unsigned long long, unsigned long long*) + 168
+3   BusyLibKMP                    	0x0000000103326dd4 kfun:kotlin.native.concurrent.Worker#park(kotlin.Long;kotlin.Boolean){}kotlin.Boolean + 104 (Worker.kt:165)
+4   BusyLibKMP                    	0x0000000103326dd4 kfun:kotlinx.coroutines.BlockingCoroutine.joinBlocking#internal + 696 (Builders.kt:137)
+5   BusyLibKMP                    	0x0000000103326dd4 kfun:kotlinx.coroutines#runBlocking(kotlin.coroutines.CoroutineContext;kotlin.coroutines.SuspendFunction1<kotlinx.coroutines.CoroutineScope,0:0>){0§<kotlin.Any?>}0:0 + 2056 (Builders.kt:70)
+6   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines#runBlocking$default(kotlin.coroutines.CoroutineContext?;kotlin.coroutines.SuspendFunction1<kotlinx.coroutines.CoroutineScope,0:0>;kotlin.Int){0§<kotlin.Any?>}0:0 + 16 (Builders.kt:47)
+7   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines.MultiWorkerDispatcher.workerRunLoop#internal + 156 (MultithreadedDispatchers.kt:102)
+8   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines.MultiWorkerDispatcher.MultiWorkerDispatcher$1.MultiWorkerDispatcher$1$invoke$$inlined$apply$1.invoke#internal + 164 (MultithreadedDispatchers.kt:86)
+9   BusyLibKMP                    	0x000000010332be3c kfun:kotlinx.coroutines.MultiWorkerDispatcher.MultiWorkerDispatcher$1.MultiWorkerDispatcher$1$invoke$$inlined$apply$1.$<bridge-DN>invoke(){}#internal + 212 (MultithreadedDispatchers.kt:86)
+10  BusyLibKMP                    	0x0000000103950cc4 Worker::processQueueElement(bool) + 1352
+11  BusyLibKMP                    	0x00000001039506cc (anonymous namespace)::workerRoutine(void*) + 120
+12  libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+13  libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 19:
+0   libsystem_kernel.dylib        	0x00000001828fdc34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	0x0000000182910338 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	0x0000000182906764 mach_msg_overwrite + 484
+3   libsystem_kernel.dylib        	0x00000001828fdfa8 mach_msg + 24
+4   CoreFoundation                	0x0000000182a2ac0c __CFRunLoopServiceMachPort + 160
+5   CoreFoundation                	0x0000000182a29528 __CFRunLoopRun + 1208
+6   CoreFoundation                	0x0000000182a289e8 CFRunLoopRunSpecific + 572
+7   AppKit                        	0x0000000186a6d78c _NSEventThread + 140
+8   libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+9   libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 20 Crashed:
+0   libsystem_platform.dylib      	0x00000001829794e0 _platform_memmove + 544
+1   BusyLibKMP                    	0x000000010328d548 kfun:kotlin.text#insertString(kotlin.CharArray;kotlin.Int;kotlin.String){}kotlin.Int + 52 (StringBuilder.kt:948)
+2   BusyLibKMP                    	0x000000010328d548 kfun:kotlin.text.StringBuilder#append(kotlin.String?){}kotlin.text.StringBuilder + 244 (StringBuilder.kt:241)
+3   BusyLibKMP                    	0x00000001036a8dd4 <inlined-lambda> + 172 (BUSYLibNameWatcher.kt:61)
+4   BusyLibKMP                    	0x00000001036a8dd4 kfun:net.flipper.core.busylib.log#info(kotlin.String?;kotlin.Function0<kotlin.String>){} + 240 (LogPlatform.ios.kt:22)
+5   BusyLibKMP                    	0x00000001036a8dd4 kfun:net.flipper.core.busylib.log#info__at__net.flipper.core.busylib.log.LogTagProvider(kotlin.Function0<kotlin.String>){} + 320 (LogTagProvider.kt:29)
+6   BusyLibKMP                    	0x00000001036a8dd4 kfun:net.flipper.bsb.watchers.changename.BUSYLibNameWatcher.BUSYLibNameWatcher$onLaunch$1.BUSYLibNameWatcher$onLaunch$1$invoke$3.emit#internal + 492 (BUSYLibNameWatcher.kt:61)
+7   BusyLibKMP                    	0x00000001032fe114 kfun:kotlinx.coroutines.flow.FlowCollector#emit#suspend(1:0;kotlin.coroutines.Continuation<kotlin.Unit>){}kotlin.Any-trampoline + 92 (FlowCollector.kt:31)
+8   BusyLibKMP                    	0x00000001032fe114 kfun:kotlinx.coroutines.flow.$emitAllImplCOROUTINE$0.invokeSuspend#internal + 948 (Channels.kt:33)
+9   BusyLibKMP                    	0x000000010322155c kfun:kotlin.coroutines.native.internal.BaseContinuationImpl#invokeSuspend(kotlin.Result<kotlin.Any?>){}kotlin.Any?-trampoline + 28 (ContinuationImpl.kt:50)
+10  BusyLibKMP                    	0x000000010322155c <inlined-lambda> + 44 (ContinuationImpl.kt:30)
+11  BusyLibKMP                    	0x000000010322155c kfun:kotlin#with(0:0;kotlin.Function1<0:0,0:1>){0§<kotlin.Any?>;1§<kotlin.Any?>}0:1 + 44 (Standard.kt:73)
+12  BusyLibKMP                    	0x000000010322155c kfun:kotlin.coroutines.native.internal.BaseContinuationImpl#resumeWith(kotlin.Result<kotlin.Any?>){} + 176 (ContinuationImpl.kt:26)
+13  BusyLibKMP                    	0x0000000103318a44 kfun:kotlin.coroutines.Continuation#resumeWith(kotlin.Result<1:0>){}-trampoline + 72 (Continuation.kt:26)
+14  BusyLibKMP                    	0x0000000103318a44 kfun:kotlin.coroutines#resume__at__kotlin.coroutines.Continuation<0:0>(0:0){0§<kotlin.Any?>} + 72 (Continuation.kt:45)
+15  BusyLibKMP                    	0x0000000103318a44 <inlined-lambda> + 708 (DispatchedTask.kt:100)
+16  BusyLibKMP                    	0x0000000103318a44 kfun:kotlinx.coroutines#withContinuationContext(kotlin.coroutines.Continuation<*>;kotlin.Any?;kotlin.Function0<0:0>){0§<kotlin.Any?>}0:0 + 708 (CoroutineContext.kt:44)
+17  BusyLibKMP                    	0x0000000103318a44 kfun:kotlinx.coroutines.DispatchedTask#run(){} + 904 (DispatchedTask.kt:82)
+18  BusyLibKMP                    	0x000000010332e5ac kfun:kotlinx.coroutines.Runnable#run(){}-trampoline + 68 (Runnable.kt:12)
+19  BusyLibKMP                    	0x000000010332e5ac kfun:kotlinx.coroutines.DarwinGlobalQueueDispatcher.DarwinGlobalQueueDispatcher$dispatch$$inlined$autoreleasepool$1.invoke#internal + 72 (Dispatchers.kt:22)
+20  BusyLibKMP                    	0x000000010332e5ac kfun:kotlinx.coroutines.DarwinGlobalQueueDispatcher.DarwinGlobalQueueDispatcher$dispatch$$inlined$autoreleasepool$1.$<bridge-DN>invoke(){}#internal + 100 (Dispatchers.kt:21)
+21  BusyLibKMP                    	0x000000010392da50 ___6f72672e6a6574627261696e732e6b6f746c696e783a6b6f746c696e782d636f726f7574696e65732d636f72652f6f70742f6275696c644167656e742f776f726b2f343465633665383530643563363366302f6b6f746c696e782d636f726f7574... + 320
+22  libdispatch.dylib             	0x0000000182787b2c _dispatch_call_block_and_release + 32 (init.c:1575)
+23  libdispatch.dylib             	0x00000001827a185c _dispatch_client_callout + 16 (client_callout.mm:85)
+24  libdispatch.dylib             	0x00000001827be490 <deduplicated_symbol> + 32 (:-1)
+25  libdispatch.dylib             	0x0000000182799fa4 _dispatch_root_queue_drain + 736 (queue.c:7342)
+26  libdispatch.dylib             	0x000000018279a5d4 _dispatch_worker_thread2 + 156 (queue.c:7410)
+27  libsystem_pthread.dylib       	0x000000018293bde4 _pthread_wqthread + 232 (pthread.c:2709)
+28  libsystem_pthread.dylib       	0x000000018293ab74 start_wqthread + 8 (:-1)
+
+Thread 21:
+0   libsystem_pthread.dylib       	0x000000018293ab6c start_wqthread + 0 (:-1)
+
+Thread 22:
+0   libsystem_pthread.dylib       	0x000000018293ab6c start_wqthread + 0 (:-1)
+
+Thread 23:
+0   libsystem_kernel.dylib        	0x00000001828fdbc8 semaphore_timedwait_trap + 8
+1   libdispatch.dylib             	0x00000001827bc778 _dispatch_sema4_timedwait + 64 (lock.c:154)
+2   libdispatch.dylib             	0x0000000182789ed8 _dispatch_semaphore_wait_slow + 76 (semaphore.c:116)
+3   libdispatch.dylib             	0x0000000182799c28 _dispatch_worker_thread + 324 (queue.c:7520)
+4   libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+5   libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 24:
+0   libsystem_kernel.dylib        	0x00000001828fdbc8 semaphore_timedwait_trap + 8
+1   libdispatch.dylib             	0x00000001827bc778 _dispatch_sema4_timedwait + 64 (lock.c:154)
+2   libdispatch.dylib             	0x0000000182789ed8 _dispatch_semaphore_wait_slow + 76 (semaphore.c:116)
+3   libdispatch.dylib             	0x0000000182799c28 _dispatch_worker_thread + 324 (queue.c:7520)
+4   libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+5   libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 25:
+0   libsystem_kernel.dylib        	0x00000001828fdc34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	0x0000000182910338 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	0x0000000182906764 mach_msg_overwrite + 484
+3   libsystem_kernel.dylib        	0x00000001828fdfa8 mach_msg + 24
+4   libdispatch.dylib             	0x00000001827a2ee0 _dispatch_mach_send_and_wait_for_reply + 548 (mach.c:1997)
+5   libdispatch.dylib             	0x00000001827a3280 dispatch_mach_send_with_result_and_wait_for_reply + 60 (mach.c:2034)
+6   libxpc.dylib                  	0x0000000182644468 xpc_connection_send_message_with_reply_sync + 284 (connection.c:4111)
+7   VideoToolbox                  	0x000000019308be6c __vtRemoteDecoderClient_validateAndRebuildIfNeeded_block_invoke_2 + 1508 (VTRemoteDecoderClientXPC.m:2839)
+8   libdispatch.dylib             	0x00000001827a185c _dispatch_client_callout + 16 (client_callout.mm:85)
+9   libdispatch.dylib             	0x00000001827977a8 _dispatch_lane_barrier_sync_invoke_and_complete + 56 (queue.c:1104)
+10  VideoToolbox                  	0x0000000192e98e50 vtRemoteDecoderClient_validateAndRebuildIfNeeded + 168 (VTRemoteDecoderClientXPC.m:2838)
+11  VideoToolbox                  	0x0000000192e9a2ec RemoteVideoDecoder_StartRemoteSession + 192 (VTRemoteDecoderClientXPC.m:835)
+12  VideoToolbox                  	0x0000000192c80e8c VTDecompressionSessionCreateWithOptions + 4452 (VTDecompressionSession.c:3034)
+13  MediaToolbox                  	0x00000001938064f4 vmc2BuildDecompressionSession + 1140 (VideoMediaConverter2.c:3556)
+14  MediaToolbox                  	0x000000019376783c VMC2CreateWithCallbacks + 2016 (VideoMediaConverter2.c:3315)
+15  MediaToolbox                  	0x00000001937666e8 VMC2CreateWithQueues2 + 960 (VideoMediaConverter2.c:2947)
+16  MediaToolbox                  	0x00000001937656cc FigVideoRenderPipelineCreateWithFigImageQueueArray + 2328 (FigStandardVideoRenderPipeline.c:3516)
+17  MediaToolbox                  	0x0000000193de7998 FPSupport_createVideoRenderPipeline + 244 (FigPlayerSupport.m:6415)
+18  MediaToolbox                  	0x0000000193884f54 fp_buildVideoRenderPipelineForTrack + 872 (FigPlayer_File.m:37590)
+19  MediaToolbox                  	0x0000000193872140 itemfig_createRenderTriplesForVideo + 8784 (FigPlayer_File.m:41128)
+20  MediaToolbox                  	0x0000000193da08e0 itemfig_rebuildRenderPipelinesAndBossGuts + 4352 (FigPlayer_File.m:43498)
+21  MediaToolbox                  	0x0000000193dac49c playerfig_prepareWorkingItem2 + 1884 (FigPlayer_File.m:44350)
+22  MediaToolbox                  	0x0000000193dabc08 playerfig_prepareWorkingItem + 1308 (FigPlayer_File.m:44665)
+23  MediaToolbox                  	0x000000019389e6d0 itemfig_assetPropertyBatchLoaded_prepareWorkingItem_f + 636 (FigPlayer_File.m:10465)
+24  libdispatch.dylib             	0x00000001827a185c _dispatch_client_callout + 16 (client_callout.mm:85)
+25  libdispatch.dylib             	0x0000000182790350 _dispatch_lane_serial_drain + 740 (queue.c:3939)
+26  libdispatch.dylib             	0x0000000182790e60 _dispatch_lane_invoke + 440 (queue.c:4030)
+27  libdispatch.dylib             	0x0000000182799e30 _dispatch_root_queue_drain + 364 (queue.c:7342)
+28  libdispatch.dylib             	0x0000000182799bf0 _dispatch_worker_thread + 268 (queue.c:7517)
+29  libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+30  libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 26:
+0   libsystem_kernel.dylib        	0x00000001828fdbb0 semaphore_wait_trap + 8
+1   caulk                         	0x000000018dfb1cc8 caulk::semaphore::timed_wait(double) + 224 (semaphore.cpp:98)
+2   caulk                         	0x000000018dfb1b70 caulk::concurrent::details::worker_thread::run() + 32 (messenger.cpp:236)
+3   caulk                         	0x000000018dfb1844 void* caulk::thread_proxy<std::__1::tuple<caulk::thread::attributes, void (caulk::concurrent::details::worker_thread::*)(), std::__1::tuple<caulk::concurrent::details::worker_thread*>>>(void*) + 96 (thread.h:197)
+4   libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+5   libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 27:
+0   libsystem_kernel.dylib        	0x00000001828fdbb0 semaphore_wait_trap + 8
+1   caulk                         	0x000000018dfb1cc8 caulk::semaphore::timed_wait(double) + 224 (semaphore.cpp:98)
+2   caulk                         	0x000000018dfb1b70 caulk::concurrent::details::worker_thread::run() + 32 (messenger.cpp:236)
+3   caulk                         	0x000000018dfb1844 void* caulk::thread_proxy<std::__1::tuple<caulk::thread::attributes, void (caulk::concurrent::details::worker_thread::*)(), std::__1::tuple<caulk::concurrent::details::worker_thread*>>>(void*) + 96 (thread.h:197)
+4   libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+5   libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 28:
+0   libsystem_kernel.dylib        	0x0000000182903d04 kevent + 8
+1   BUSY                          	0x00000001005edf38 @nonobjc kevent(_:_:_:_:_:_:) + 28 (System.swift:1133)
+2   BUSY                          	0x00000001005edf38 closure #1 in static KQueue.kevent(kq:changelist:nchanges:eventlist:nevents:timeout:) + 28 (System.swift:314)
+3   BUSY                          	0x00000001005edf38 specialized syscall<A>(blocking:where:_:) + 28 (System.swift:1132)
+4   BUSY                          	0x00000001005edf38 specialized static KQueue.kevent(kq:changelist:nchanges:eventlist:nevents:timeout:) + 96
+5   BUSY                          	0x00000001005d0a30 specialized Optional.withUnsafeOptionalPointer<A>(_:) + 128 (/<compiler-generated>:0)
+6   BUSY                          	0x00000001005d0a30 specialized Selector.whenReady0(strategy:onLoopBegin:_:) + 528
+7   BUSY                          	0x00000001005d0a30 0x100130000 + 4852272 (SelectorKqueue.swift:275)
+8   BUSY                          	0x00000001005cebd8 specialized Selector.whenReady(strategy:onLoopBegin:_:) + 32 (SelectorGeneric.swift:378)
+9   BUSY                          	0x00000001005cebd8 SelectableEventLoop._blockingWaitForWork(nextReadyDeadline:_:) + 240 (SelectableEventLoop.swift:829)
+10  BUSY                          	0x00000001005cc30c closure #2 in SelectableEventLoop.run() + 28 (SelectableEventLoop.swift:903)
+11  BUSY                          	0x00000001005cc30c specialized closure #1 in withAutoReleasePool<A>(_:) + 28 (SelectableEventLoop.swift:46)
+12  BUSY                          	0x00000001005cc30c specialized closure #1 in withAutoReleasePool<A>(_:) + 28 (/<compiler-generated>:0)
+13  BUSY                          	0x00000001005cc30c specialized autoreleasepool<A, B>(invoking:) + 36 (/<compiler-generated>:0)
+14  BUSY                          	0x00000001005cc30c specialized withAutoReleasePool<A>(_:) + 36 (SelectableEventLoop.swift:45)
+15  BUSY                          	0x00000001005cc30c SelectableEventLoop.run() + 364 (SelectableEventLoop.swift:902)
+16  BUSY                          	0x0000000100598d08 static MultiThreadedEventLoopGroup.runTheLoop(thread:uniqueID:parentGroup:canEventLoopBeShutdownIndividually:selectorFactory:initializer:metricsDelegate:_:) + 24 (MultiThreadedEventLoopGroup.swift:135)
+17  BUSY                          	0x0000000100598d08 closure #1 in static MultiThreadedEventLoopGroup.setupThreadAndEventLoop(name:uniqueID:parentGroup:selectorFactory:initializer:metricsDelegate:) + 1340 (MultiThreadedEventLoopGroup.swift:157)
+18  BUSY                          	0x000000010059e738 partial apply for closure #1 in static MultiThreadedEventLoopGroup.setupThreadAndEventLoop(name:uniqueID:parentGroup:selectorFactory:initializer:metricsDelegate:) + 40 (/<compiler-generated>:0)
+19  BUSY                          	0x00000001005a2ebc thunk for @escaping @callee_guaranteed (@guaranteed NIOThread) -> () + 24 (/<compiler-generated>:0)
+20  BUSY                          	0x00000001005ef9c0 closure #1 in closure #1 in static ThreadOpsPosix.run(handle:args:) + 368 (ThreadPosix.swift:186)
+21  libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+22  libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 29:
+0   libsystem_kernel.dylib        	0x0000000182903d04 kevent + 8
+1   BUSY                          	0x00000001005edf38 @nonobjc kevent(_:_:_:_:_:_:) + 28 (System.swift:1133)
+2   BUSY                          	0x00000001005edf38 closure #1 in static KQueue.kevent(kq:changelist:nchanges:eventlist:nevents:timeout:) + 28 (System.swift:314)
+3   BUSY                          	0x00000001005edf38 specialized syscall<A>(blocking:where:_:) + 28 (System.swift:1132)
+4   BUSY                          	0x00000001005edf38 specialized static KQueue.kevent(kq:changelist:nchanges:eventlist:nevents:timeout:) + 96
+5   BUSY                          	0x00000001005d0a30 specialized Optional.withUnsafeOptionalPointer<A>(_:) + 128 (/<compiler-generated>:0)
+6   BUSY                          	0x00000001005d0a30 specialized Selector.whenReady0(strategy:onLoopBegin:_:) + 528
+7   BUSY                          	0x00000001005d0a30 0x100130000 + 4852272 (SelectorKqueue.swift:275)
+8   BUSY                          	0x00000001005cebd8 specialized Selector.whenReady(strategy:onLoopBegin:_:) + 32 (SelectorGeneric.swift:378)
+9   BUSY                          	0x00000001005cebd8 SelectableEventLoop._blockingWaitForWork(nextReadyDeadline:_:) + 240 (SelectableEventLoop.swift:829)
+10  BUSY                          	0x00000001005cc30c closure #2 in SelectableEventLoop.run() + 28 (SelectableEventLoop.swift:903)
+11  BUSY                          	0x00000001005cc30c specialized closure #1 in withAutoReleasePool<A>(_:) + 28 (SelectableEventLoop.swift:46)
+12  BUSY                          	0x00000001005cc30c specialized closure #1 in withAutoReleasePool<A>(_:) + 28 (/<compiler-generated>:0)
+13  BUSY                          	0x00000001005cc30c specialized autoreleasepool<A, B>(invoking:) + 36 (/<compiler-generated>:0)
+14  BUSY                          	0x00000001005cc30c specialized withAutoReleasePool<A>(_:) + 36 (SelectableEventLoop.swift:45)
+15  BUSY                          	0x00000001005cc30c SelectableEventLoop.run() + 364 (SelectableEventLoop.swift:902)
+16  BUSY                          	0x0000000100598d08 static MultiThreadedEventLoopGroup.runTheLoop(thread:uniqueID:parentGroup:canEventLoopBeShutdownIndividually:selectorFactory:initializer:metricsDelegate:_:) + 24 (MultiThreadedEventLoopGroup.swift:135)
+17  BUSY                          	0x0000000100598d08 closure #1 in static MultiThreadedEventLoopGroup.setupThreadAndEventLoop(name:uniqueID:parentGroup:selectorFactory:initializer:metricsDelegate:) + 1340 (MultiThreadedEventLoopGroup.swift:157)
+18  BUSY                          	0x000000010059e738 partial apply for closure #1 in static MultiThreadedEventLoopGroup.setupThreadAndEventLoop(name:uniqueID:parentGroup:selectorFactory:initializer:metricsDelegate:) + 40 (/<compiler-generated>:0)
+19  BUSY                          	0x00000001005a2ebc thunk for @escaping @callee_guaranteed (@guaranteed NIOThread) -> () + 24 (/<compiler-generated>:0)
+20  BUSY                          	0x00000001005ef9c0 closure #1 in closure #1 in static ThreadOpsPosix.run(handle:args:) + 368 (ThreadPosix.swift:186)
+21  libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+22  libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 30:
+0   libsystem_kernel.dylib        	0x0000000182903d04 kevent + 8
+1   BUSY                          	0x00000001005edf38 @nonobjc kevent(_:_:_:_:_:_:) + 28 (System.swift:1133)
+2   BUSY                          	0x00000001005edf38 closure #1 in static KQueue.kevent(kq:changelist:nchanges:eventlist:nevents:timeout:) + 28 (System.swift:314)
+3   BUSY                          	0x00000001005edf38 specialized syscall<A>(blocking:where:_:) + 28 (System.swift:1132)
+4   BUSY                          	0x00000001005edf38 specialized static KQueue.kevent(kq:changelist:nchanges:eventlist:nevents:timeout:) + 96
+5   BUSY                          	0x00000001005d0a30 specialized Optional.withUnsafeOptionalPointer<A>(_:) + 128 (/<compiler-generated>:0)
+6   BUSY                          	0x00000001005d0a30 specialized Selector.whenReady0(strategy:onLoopBegin:_:) + 528
+7   BUSY                          	0x00000001005d0a30 0x100130000 + 4852272 (SelectorKqueue.swift:275)
+8   BUSY                          	0x00000001005cebd8 specialized Selector.whenReady(strategy:onLoopBegin:_:) + 32 (SelectorGeneric.swift:378)
+9   BUSY                          	0x00000001005cebd8 SelectableEventLoop._blockingWaitForWork(nextReadyDeadline:_:) + 240 (SelectableEventLoop.swift:829)
+10  BUSY                          	0x00000001005cc30c closure #2 in SelectableEventLoop.run() + 28 (SelectableEventLoop.swift:903)
+11  BUSY                          	0x00000001005cc30c specialized closure #1 in withAutoReleasePool<A>(_:) + 28 (SelectableEventLoop.swift:46)
+12  BUSY                          	0x00000001005cc30c specialized closure #1 in withAutoReleasePool<A>(_:) + 28 (/<compiler-generated>:0)
+13  BUSY                          	0x00000001005cc30c specialized autoreleasepool<A, B>(invoking:) + 36 (/<compiler-generated>:0)
+14  BUSY                          	0x00000001005cc30c specialized withAutoReleasePool<A>(_:) + 36 (SelectableEventLoop.swift:45)
+15  BUSY                          	0x00000001005cc30c SelectableEventLoop.run() + 364 (SelectableEventLoop.swift:902)
+16  BUSY                          	0x0000000100598d08 static MultiThreadedEventLoopGroup.runTheLoop(thread:uniqueID:parentGroup:canEventLoopBeShutdownIndividually:selectorFactory:initializer:metricsDelegate:_:) + 24 (MultiThreadedEventLoopGroup.swift:135)
+17  BUSY                          	0x0000000100598d08 closure #1 in static MultiThreadedEventLoopGroup.setupThreadAndEventLoop(name:uniqueID:parentGroup:selectorFactory:initializer:metricsDelegate:) + 1340 (MultiThreadedEventLoopGroup.swift:157)
+18  BUSY                          	0x000000010059e738 partial apply for closure #1 in static MultiThreadedEventLoopGroup.setupThreadAndEventLoop(name:uniqueID:parentGroup:selectorFactory:initializer:metricsDelegate:) + 40 (/<compiler-generated>:0)
+19  BUSY                          	0x00000001005a2ebc thunk for @escaping @callee_guaranteed (@guaranteed NIOThread) -> () + 24 (/<compiler-generated>:0)
+20  BUSY                          	0x00000001005ef9c0 closure #1 in closure #1 in static ThreadOpsPosix.run(handle:args:) + 368 (ThreadPosix.swift:186)
+21  libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+22  libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 31:
+0   libsystem_kernel.dylib        	0x0000000182903d04 kevent + 8
+1   BUSY                          	0x00000001005edf38 @nonobjc kevent(_:_:_:_:_:_:) + 28 (System.swift:1133)
+2   BUSY                          	0x00000001005edf38 closure #1 in static KQueue.kevent(kq:changelist:nchanges:eventlist:nevents:timeout:) + 28 (System.swift:314)
+3   BUSY                          	0x00000001005edf38 specialized syscall<A>(blocking:where:_:) + 28 (System.swift:1132)
+4   BUSY                          	0x00000001005edf38 specialized static KQueue.kevent(kq:changelist:nchanges:eventlist:nevents:timeout:) + 96
+5   BUSY                          	0x00000001005d0a30 specialized Optional.withUnsafeOptionalPointer<A>(_:) + 128 (/<compiler-generated>:0)
+6   BUSY                          	0x00000001005d0a30 specialized Selector.whenReady0(strategy:onLoopBegin:_:) + 528
+7   BUSY                          	0x00000001005d0a30 0x100130000 + 4852272 (SelectorKqueue.swift:275)
+8   BUSY                          	0x00000001005cebd8 specialized Selector.whenReady(strategy:onLoopBegin:_:) + 32 (SelectorGeneric.swift:378)
+9   BUSY                          	0x00000001005cebd8 SelectableEventLoop._blockingWaitForWork(nextReadyDeadline:_:) + 240 (SelectableEventLoop.swift:829)
+10  BUSY                          	0x00000001005cc30c closure #2 in SelectableEventLoop.run() + 28 (SelectableEventLoop.swift:903)
+11  BUSY                          	0x00000001005cc30c specialized closure #1 in withAutoReleasePool<A>(_:) + 28 (SelectableEventLoop.swift:46)
+12  BUSY                          	0x00000001005cc30c specialized closure #1 in withAutoReleasePool<A>(_:) + 28 (/<compiler-generated>:0)
+13  BUSY                          	0x00000001005cc30c specialized autoreleasepool<A, B>(invoking:) + 36 (/<compiler-generated>:0)
+14  BUSY                          	0x00000001005cc30c specialized withAutoReleasePool<A>(_:) + 36 (SelectableEventLoop.swift:45)
+15  BUSY                          	0x00000001005cc30c SelectableEventLoop.run() + 364 (SelectableEventLoop.swift:902)
+16  BUSY                          	0x0000000100598d08 static MultiThreadedEventLoopGroup.runTheLoop(thread:uniqueID:parentGroup:canEventLoopBeShutdownIndividually:selectorFactory:initializer:metricsDelegate:_:) + 24 (MultiThreadedEventLoopGroup.swift:135)
+17  BUSY                          	0x0000000100598d08 closure #1 in static MultiThreadedEventLoopGroup.setupThreadAndEventLoop(name:uniqueID:parentGroup:selectorFactory:initializer:metricsDelegate:) + 1340 (MultiThreadedEventLoopGroup.swift:157)
+18  BUSY                          	0x000000010059e738 partial apply for closure #1 in static MultiThreadedEventLoopGroup.setupThreadAndEventLoop(name:uniqueID:parentGroup:selectorFactory:initializer:metricsDelegate:) + 40 (/<compiler-generated>:0)
+19  BUSY                          	0x00000001005a2ebc thunk for @escaping @callee_guaranteed (@guaranteed NIOThread) -> () + 24 (/<compiler-generated>:0)
+20  BUSY                          	0x00000001005ef9c0 closure #1 in closure #1 in static ThreadOpsPosix.run(handle:args:) + 368 (ThreadPosix.swift:186)
+21  libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+22  libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 32:
+0   libsystem_kernel.dylib        	0x0000000182903d04 kevent + 8
+1   BUSY                          	0x00000001005edf38 @nonobjc kevent(_:_:_:_:_:_:) + 28 (System.swift:1133)
+2   BUSY                          	0x00000001005edf38 closure #1 in static KQueue.kevent(kq:changelist:nchanges:eventlist:nevents:timeout:) + 28 (System.swift:314)
+3   BUSY                          	0x00000001005edf38 specialized syscall<A>(blocking:where:_:) + 28 (System.swift:1132)
+4   BUSY                          	0x00000001005edf38 specialized static KQueue.kevent(kq:changelist:nchanges:eventlist:nevents:timeout:) + 96
+5   BUSY                          	0x00000001005d0a30 specialized Optional.withUnsafeOptionalPointer<A>(_:) + 128 (/<compiler-generated>:0)
+6   BUSY                          	0x00000001005d0a30 specialized Selector.whenReady0(strategy:onLoopBegin:_:) + 528
+7   BUSY                          	0x00000001005d0a30 0x100130000 + 4852272 (SelectorKqueue.swift:275)
+8   BUSY                          	0x00000001005cebd8 specialized Selector.whenReady(strategy:onLoopBegin:_:) + 32 (SelectorGeneric.swift:378)
+9   BUSY                          	0x00000001005cebd8 SelectableEventLoop._blockingWaitForWork(nextReadyDeadline:_:) + 240 (SelectableEventLoop.swift:829)
+10  BUSY                          	0x00000001005cc30c closure #2 in SelectableEventLoop.run() + 28 (SelectableEventLoop.swift:903)
+11  BUSY                          	0x00000001005cc30c specialized closure #1 in withAutoReleasePool<A>(_:) + 28 (SelectableEventLoop.swift:46)
+12  BUSY                          	0x00000001005cc30c specialized closure #1 in withAutoReleasePool<A>(_:) + 28 (/<compiler-generated>:0)
+13  BUSY                          	0x00000001005cc30c specialized autoreleasepool<A, B>(invoking:) + 36 (/<compiler-generated>:0)
+14  BUSY                          	0x00000001005cc30c specialized withAutoReleasePool<A>(_:) + 36 (SelectableEventLoop.swift:45)
+15  BUSY                          	0x00000001005cc30c SelectableEventLoop.run() + 364 (SelectableEventLoop.swift:902)
+16  BUSY                          	0x0000000100598d08 static MultiThreadedEventLoopGroup.runTheLoop(thread:uniqueID:parentGroup:canEventLoopBeShutdownIndividually:selectorFactory:initializer:metricsDelegate:_:) + 24 (MultiThreadedEventLoopGroup.swift:135)
+17  BUSY                          	0x0000000100598d08 closure #1 in static MultiThreadedEventLoopGroup.setupThreadAndEventLoop(name:uniqueID:parentGroup:selectorFactory:initializer:metricsDelegate:) + 1340 (MultiThreadedEventLoopGroup.swift:157)
+18  BUSY                          	0x000000010059e738 partial apply for closure #1 in static MultiThreadedEventLoopGroup.setupThreadAndEventLoop(name:uniqueID:parentGroup:selectorFactory:initializer:metricsDelegate:) + 40 (/<compiler-generated>:0)
+19  BUSY                          	0x00000001005a2ebc thunk for @escaping @callee_guaranteed (@guaranteed NIOThread) -> () + 24 (/<compiler-generated>:0)
+20  BUSY                          	0x00000001005ef9c0 closure #1 in closure #1 in static ThreadOpsPosix.run(handle:args:) + 368 (ThreadPosix.swift:186)
+21  libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+22  libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 33:
+0   libsystem_kernel.dylib        	0x0000000182903d04 kevent + 8
+1   BUSY                          	0x00000001005edf38 @nonobjc kevent(_:_:_:_:_:_:) + 28 (System.swift:1133)
+2   BUSY                          	0x00000001005edf38 closure #1 in static KQueue.kevent(kq:changelist:nchanges:eventlist:nevents:timeout:) + 28 (System.swift:314)
+3   BUSY                          	0x00000001005edf38 specialized syscall<A>(blocking:where:_:) + 28 (System.swift:1132)
+4   BUSY                          	0x00000001005edf38 specialized static KQueue.kevent(kq:changelist:nchanges:eventlist:nevents:timeout:) + 96
+5   BUSY                          	0x00000001005d0a30 specialized Optional.withUnsafeOptionalPointer<A>(_:) + 128 (/<compiler-generated>:0)
+6   BUSY                          	0x00000001005d0a30 specialized Selector.whenReady0(strategy:onLoopBegin:_:) + 528
+7   BUSY                          	0x00000001005d0a30 0x100130000 + 4852272 (SelectorKqueue.swift:275)
+8   BUSY                          	0x00000001005cebd8 specialized Selector.whenReady(strategy:onLoopBegin:_:) + 32 (SelectorGeneric.swift:378)
+9   BUSY                          	0x00000001005cebd8 SelectableEventLoop._blockingWaitForWork(nextReadyDeadline:_:) + 240 (SelectableEventLoop.swift:829)
+10  BUSY                          	0x00000001005cc30c closure #2 in SelectableEventLoop.run() + 28 (SelectableEventLoop.swift:903)
+11  BUSY                          	0x00000001005cc30c specialized closure #1 in withAutoReleasePool<A>(_:) + 28 (SelectableEventLoop.swift:46)
+12  BUSY                          	0x00000001005cc30c specialized closure #1 in withAutoReleasePool<A>(_:) + 28 (/<compiler-generated>:0)
+13  BUSY                          	0x00000001005cc30c specialized autoreleasepool<A, B>(invoking:) + 36 (/<compiler-generated>:0)
+14  BUSY                          	0x00000001005cc30c specialized withAutoReleasePool<A>(_:) + 36 (SelectableEventLoop.swift:45)
+15  BUSY                          	0x00000001005cc30c SelectableEventLoop.run() + 364 (SelectableEventLoop.swift:902)
+16  BUSY                          	0x0000000100598d08 static MultiThreadedEventLoopGroup.runTheLoop(thread:uniqueID:parentGroup:canEventLoopBeShutdownIndividually:selectorFactory:initializer:metricsDelegate:_:) + 24 (MultiThreadedEventLoopGroup.swift:135)
+17  BUSY                          	0x0000000100598d08 closure #1 in static MultiThreadedEventLoopGroup.setupThreadAndEventLoop(name:uniqueID:parentGroup:selectorFactory:initializer:metricsDelegate:) + 1340 (MultiThreadedEventLoopGroup.swift:157)
+18  BUSY                          	0x000000010059e738 partial apply for closure #1 in static MultiThreadedEventLoopGroup.setupThreadAndEventLoop(name:uniqueID:parentGroup:selectorFactory:initializer:metricsDelegate:) + 40 (/<compiler-generated>:0)
+19  BUSY                          	0x00000001005a2ebc thunk for @escaping @callee_guaranteed (@guaranteed NIOThread) -> () + 24 (/<compiler-generated>:0)
+20  BUSY                          	0x00000001005ef9c0 closure #1 in closure #1 in static ThreadOpsPosix.run(handle:args:) + 368 (ThreadPosix.swift:186)
+21  libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+22  libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 34:
+0   libsystem_kernel.dylib        	0x0000000182903d04 kevent + 8
+1   BUSY                          	0x00000001005edf38 @nonobjc kevent(_:_:_:_:_:_:) + 28 (System.swift:1133)
+2   BUSY                          	0x00000001005edf38 closure #1 in static KQueue.kevent(kq:changelist:nchanges:eventlist:nevents:timeout:) + 28 (System.swift:314)
+3   BUSY                          	0x00000001005edf38 specialized syscall<A>(blocking:where:_:) + 28 (System.swift:1132)
+4   BUSY                          	0x00000001005edf38 specialized static KQueue.kevent(kq:changelist:nchanges:eventlist:nevents:timeout:) + 96
+5   BUSY                          	0x00000001005d0a30 specialized Optional.withUnsafeOptionalPointer<A>(_:) + 128 (/<compiler-generated>:0)
+6   BUSY                          	0x00000001005d0a30 specialized Selector.whenReady0(strategy:onLoopBegin:_:) + 528
+7   BUSY                          	0x00000001005d0a30 0x100130000 + 4852272 (SelectorKqueue.swift:275)
+8   BUSY                          	0x00000001005cebd8 specialized Selector.whenReady(strategy:onLoopBegin:_:) + 32 (SelectorGeneric.swift:378)
+9   BUSY                          	0x00000001005cebd8 SelectableEventLoop._blockingWaitForWork(nextReadyDeadline:_:) + 240 (SelectableEventLoop.swift:829)
+10  BUSY                          	0x00000001005cc30c closure #2 in SelectableEventLoop.run() + 28 (SelectableEventLoop.swift:903)
+11  BUSY                          	0x00000001005cc30c specialized closure #1 in withAutoReleasePool<A>(_:) + 28 (SelectableEventLoop.swift:46)
+12  BUSY                          	0x00000001005cc30c specialized closure #1 in withAutoReleasePool<A>(_:) + 28 (/<compiler-generated>:0)
+13  BUSY                          	0x00000001005cc30c specialized autoreleasepool<A, B>(invoking:) + 36 (/<compiler-generated>:0)
+14  BUSY                          	0x00000001005cc30c specialized withAutoReleasePool<A>(_:) + 36 (SelectableEventLoop.swift:45)
+15  BUSY                          	0x00000001005cc30c SelectableEventLoop.run() + 364 (SelectableEventLoop.swift:902)
+16  BUSY                          	0x0000000100598d08 static MultiThreadedEventLoopGroup.runTheLoop(thread:uniqueID:parentGroup:canEventLoopBeShutdownIndividually:selectorFactory:initializer:metricsDelegate:_:) + 24 (MultiThreadedEventLoopGroup.swift:135)
+17  BUSY                          	0x0000000100598d08 closure #1 in static MultiThreadedEventLoopGroup.setupThreadAndEventLoop(name:uniqueID:parentGroup:selectorFactory:initializer:metricsDelegate:) + 1340 (MultiThreadedEventLoopGroup.swift:157)
+18  BUSY                          	0x000000010059e738 partial apply for closure #1 in static MultiThreadedEventLoopGroup.setupThreadAndEventLoop(name:uniqueID:parentGroup:selectorFactory:initializer:metricsDelegate:) + 40 (/<compiler-generated>:0)
+19  BUSY                          	0x00000001005a2ebc thunk for @escaping @callee_guaranteed (@guaranteed NIOThread) -> () + 24 (/<compiler-generated>:0)
+20  BUSY                          	0x00000001005ef9c0 closure #1 in closure #1 in static ThreadOpsPosix.run(handle:args:) + 368 (ThreadPosix.swift:186)
+21  libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+22  libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 35:
+0   libsystem_kernel.dylib        	0x0000000182903d04 kevent + 8
+1   BUSY                          	0x00000001005edf38 @nonobjc kevent(_:_:_:_:_:_:) + 28 (System.swift:1133)
+2   BUSY                          	0x00000001005edf38 closure #1 in static KQueue.kevent(kq:changelist:nchanges:eventlist:nevents:timeout:) + 28 (System.swift:314)
+3   BUSY                          	0x00000001005edf38 specialized syscall<A>(blocking:where:_:) + 28 (System.swift:1132)
+4   BUSY                          	0x00000001005edf38 specialized static KQueue.kevent(kq:changelist:nchanges:eventlist:nevents:timeout:) + 96
+5   BUSY                          	0x00000001005d0a30 specialized Optional.withUnsafeOptionalPointer<A>(_:) + 128 (/<compiler-generated>:0)
+6   BUSY                          	0x00000001005d0a30 specialized Selector.whenReady0(strategy:onLoopBegin:_:) + 528
+7   BUSY                          	0x00000001005d0a30 0x100130000 + 4852272 (SelectorKqueue.swift:275)
+8   BUSY                          	0x00000001005cebd8 specialized Selector.whenReady(strategy:onLoopBegin:_:) + 32 (SelectorGeneric.swift:378)
+9   BUSY                          	0x00000001005cebd8 SelectableEventLoop._blockingWaitForWork(nextReadyDeadline:_:) + 240 (SelectableEventLoop.swift:829)
+10  BUSY                          	0x00000001005cc30c closure #2 in SelectableEventLoop.run() + 28 (SelectableEventLoop.swift:903)
+11  BUSY                          	0x00000001005cc30c specialized closure #1 in withAutoReleasePool<A>(_:) + 28 (SelectableEventLoop.swift:46)
+12  BUSY                          	0x00000001005cc30c specialized closure #1 in withAutoReleasePool<A>(_:) + 28 (/<compiler-generated>:0)
+13  BUSY                          	0x00000001005cc30c specialized autoreleasepool<A, B>(invoking:) + 36 (/<compiler-generated>:0)
+14  BUSY                          	0x00000001005cc30c specialized withAutoReleasePool<A>(_:) + 36 (SelectableEventLoop.swift:45)
+15  BUSY                          	0x00000001005cc30c SelectableEventLoop.run() + 364 (SelectableEventLoop.swift:902)
+16  BUSY                          	0x0000000100598d08 static MultiThreadedEventLoopGroup.runTheLoop(thread:uniqueID:parentGroup:canEventLoopBeShutdownIndividually:selectorFactory:initializer:metricsDelegate:_:) + 24 (MultiThreadedEventLoopGroup.swift:135)
+17  BUSY                          	0x0000000100598d08 closure #1 in static MultiThreadedEventLoopGroup.setupThreadAndEventLoop(name:uniqueID:parentGroup:selectorFactory:initializer:metricsDelegate:) + 1340 (MultiThreadedEventLoopGroup.swift:157)
+18  BUSY                          	0x000000010059e738 partial apply for closure #1 in static MultiThreadedEventLoopGroup.setupThreadAndEventLoop(name:uniqueID:parentGroup:selectorFactory:initializer:metricsDelegate:) + 40 (/<compiler-generated>:0)
+19  BUSY                          	0x00000001005a2ebc thunk for @escaping @callee_guaranteed (@guaranteed NIOThread) -> () + 24 (/<compiler-generated>:0)
+20  BUSY                          	0x00000001005ef9c0 closure #1 in closure #1 in static ThreadOpsPosix.run(handle:args:) + 368 (ThreadPosix.swift:186)
+21  libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+22  libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 36:
+0   libsystem_kernel.dylib        	0x00000001828fdbc8 semaphore_timedwait_trap + 8
+1   libdispatch.dylib             	0x00000001827bc778 _dispatch_sema4_timedwait + 64 (lock.c:154)
+2   libdispatch.dylib             	0x0000000182789ed8 _dispatch_semaphore_wait_slow + 76 (semaphore.c:116)
+3   libdispatch.dylib             	0x0000000182799c28 _dispatch_worker_thread + 324 (queue.c:7520)
+4   libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+5   libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 37:
+0   libsystem_kernel.dylib        	0x00000001829011c8 __semwait_signal + 8
+1   libsystem_c.dylib             	0x00000001827dd6f4 nanosleep + 220 (nanosleep.c:104)
+2   libsystem_c.dylib             	0x00000001827e66d0 sleep + 52 (sleep.c:62)
+3   SentryWithoutUIKit            	0x0000000101b1ff70 monitorCachedData + 660 (SentryCrashCachedData.c:146)
+4   libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+5   libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 38:
+0   libsystem_kernel.dylib        	0x00000001828fdc34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	0x0000000182910338 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	0x0000000182906764 mach_msg_overwrite + 484
+3   libsystem_kernel.dylib        	0x00000001828fdfa8 mach_msg + 24
+4   SentryWithoutUIKit            	0x0000000101b0ce5c handleExceptions + 160 (SentryCrashMonitor_MachException.c:313)
+5   libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+6   libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 39:
+0   libsystem_kernel.dylib        	0x00000001829011c8 __semwait_signal + 8
+1   libsystem_c.dylib             	0x00000001827dd6f4 nanosleep + 220 (nanosleep.c:104)
+2   Foundation                    	0x000000018406f2d4 +[NSThread sleepForTimeInterval:] + 156
+3   SentryWithoutUIKit            	0x0000000101b73540 @objc SentryThreadWrapper.sleep(forTimeInterval:) + 36 (<compiler-generated>:0)
+4   SentryWithoutUIKit            	0x0000000101af7514 -[SentryANRTrackerV1 detectANRs] + 548 (SentryANRTrackerV1.m:108)
+5   Foundation                    	0x0000000183ff2ba8 __NSThread__start__ + 732
+6   libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+7   libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 40:
+0   libsystem_kernel.dylib        	0x00000001828fdbc8 semaphore_timedwait_trap + 8
+1   libdispatch.dylib             	0x00000001827bc778 _dispatch_sema4_timedwait + 64 (lock.c:154)
+2   libdispatch.dylib             	0x0000000182789ed8 _dispatch_semaphore_wait_slow + 76 (semaphore.c:116)
+3   libdispatch.dylib             	0x0000000182799c28 _dispatch_worker_thread + 324 (queue.c:7520)
+4   libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+5   libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 41:
+0   libsystem_kernel.dylib        	0x00000001828fdbc8 semaphore_timedwait_trap + 8
+1   libdispatch.dylib             	0x00000001827bc778 _dispatch_sema4_timedwait + 64 (lock.c:154)
+2   libdispatch.dylib             	0x0000000182789ed8 _dispatch_semaphore_wait_slow + 76 (semaphore.c:116)
+3   libdispatch.dylib             	0x0000000182799c28 _dispatch_worker_thread + 324 (queue.c:7520)
+4   libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+5   libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 42:
+0   libsystem_kernel.dylib        	0x00000001828fdbc8 semaphore_timedwait_trap + 8
+1   libdispatch.dylib             	0x00000001827bc778 _dispatch_sema4_timedwait + 64 (lock.c:154)
+2   libdispatch.dylib             	0x0000000182789ed8 _dispatch_semaphore_wait_slow + 76 (semaphore.c:116)
+3   libdispatch.dylib             	0x0000000182799c28 _dispatch_worker_thread + 324 (queue.c:7520)
+4   libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+5   libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 43:
+0   libsystem_kernel.dylib        	0x00000001828fdbc8 semaphore_timedwait_trap + 8
+1   libdispatch.dylib             	0x00000001827bc778 _dispatch_sema4_timedwait + 64 (lock.c:154)
+2   libdispatch.dylib             	0x0000000182789ed8 _dispatch_semaphore_wait_slow + 76 (semaphore.c:116)
+3   libdispatch.dylib             	0x0000000182799c28 _dispatch_worker_thread + 324 (queue.c:7520)
+4   libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+5   libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 44:
+0   libsystem_kernel.dylib        	0x00000001828fdbc8 semaphore_timedwait_trap + 8
+1   libdispatch.dylib             	0x00000001827bc778 _dispatch_sema4_timedwait + 64 (lock.c:154)
+2   libdispatch.dylib             	0x0000000182789ed8 _dispatch_semaphore_wait_slow + 76 (semaphore.c:116)
+3   libdispatch.dylib             	0x0000000182799c28 _dispatch_worker_thread + 324 (queue.c:7520)
+4   libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+5   libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 45:
+0   libsystem_kernel.dylib        	0x00000001828fdc34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	0x0000000182910338 mach_msg2_internal + 76
+2   libdispatch.dylib             	0x00000001827a6b10 _dispatch_mach_msg_send + 908 (mach.c:1191)
+3   libdispatch.dylib             	0x00000001827a6ddc _dispatch_mach_msg_send + 1624 (mach.c:1103)
+4   libdispatch.dylib             	0x00000001827a6304 _dispatch_mach_send_drain + 304 (mach.c:1397)
+5   libdispatch.dylib             	0x00000001827a2b58 _dispatch_mach_send_msg + 384 (mach.c:1905)
+6   libdispatch.dylib             	0x00000001827a2de4 _dispatch_mach_send_and_wait_for_reply + 296 (mach.c:1990)
+7   libdispatch.dylib             	0x00000001827a3280 dispatch_mach_send_with_result_and_wait_for_reply + 60 (mach.c:2034)
+8   libxpc.dylib                  	0x0000000182644468 xpc_connection_send_message_with_reply_sync + 284 (connection.c:4111)
+9   CoreMedia                     	0x000000018e00d950 FigXPCConnectionSendSyncMessageCreatingReply + 288 (FigXPCClientServer.c:1461)
+10  CoreMedia                     	0x000000018e00e6dc figXPCCreateXPCConnectionInternal + 900 (FigXPCClientServer.c:2429)
+11  CoreMedia                     	0x000000018e001778 FigXPCRemoteClientCreateWithConnectionCreatingBlock + 872 (FigXPCClientServer.c:2828)
+12  CoreMedia                     	0x000000018e00e184 FigXPCRemoteClientCreateWithXPCEndpoint + 108 (FigXPCClientServer.c:2884)
+13  CoreMedia                     	0x000000018e016bc8 FigPixelBufferRecipientCreateWithXPCMessage1AndUpdateXPCMessage2 + 184 (FigPixelBufferSharing.c:1628)
+14  VideoToolbox                  	0x0000000192e9963c vtRemoteDecoderClientInstance_handleServerCallback + 1488 (VTRemoteDecoderClientXPC.m:2109)
+15  libxpc.dylib                  	0x0000000182646830 _xpc_connection_call_event_handler + 112 (connection.c:842)
+16  libxpc.dylib                  	0x000000018264512c _xpc_connection_mach_event + 1196 (connection.c:2462)
+17  libdispatch.dylib             	0x00000001827a18a4 _dispatch_client_callout4 + 16 (client_callout.mm:116)
+18  libdispatch.dylib             	0x00000001827a4110 _dispatch_mach_msg_invoke + 464 (mach.c:2528)
+19  libdispatch.dylib             	0x00000001827901b8 _dispatch_lane_serial_drain + 332 (queue.c:3939)
+20  libdispatch.dylib             	0x00000001827a4e74 _dispatch_mach_invoke + 472 (mach.c:2878)
+21  libdispatch.dylib             	0x00000001827901b8 _dispatch_lane_serial_drain + 332 (queue.c:3939)
+22  libdispatch.dylib             	0x0000000182790e60 _dispatch_lane_invoke + 440 (queue.c:4030)
+23  libdispatch.dylib             	0x0000000182799e30 _dispatch_root_queue_drain + 364 (queue.c:7342)
+24  libdispatch.dylib             	0x0000000182799bf0 _dispatch_worker_thread + 268 (queue.c:7517)
+25  libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+26  libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 46:
+0   libsystem_kernel.dylib        	0x000000018290089c __psynch_mutexwait + 8
+1   libsystem_pthread.dylib       	0x000000018293ce14 _pthread_mutex_firstfit_lock_wait + 84 (pthread_mutex.c:1414)
+2   libsystem_pthread.dylib       	0x000000018293a840 _pthread_mutex_firstfit_lock_slow + 220 (pthread_mutex.c:1490)
+3   MediaToolbox                  	0x0000000193873528 itemfig_GetCurrentTime + 88 (FigPlayer_File.m:18997)
+4   MediaToolbox                  	0x0000000193873290 itemfig_getNonNegativeCurrentTime + 56 (FigPlayer_File.m:19022)
+5   MediaToolbox                  	0x0000000193db4a00 itemfig_CopyProperty + 216 (FigPlayer_File.m:27548)
+6   MediaToolbox                  	0x0000000193de7f64 FPSupport_CreateNotificationPayloadForProperties + 1288 (FigPlayerSupport.m:6560)
+7   MediaToolbox                  	0x0000000193d9aea4 playerfig_createNotificationPayloadForProperties + 172 (FigPlayer_File.m:8870)
+8   MediaToolbox                  	0x0000000193daa410 itemfig_DeferredPlayableRangeChanged + 72 (FigPlayer_File.m:35151)
+9   CoreMedia                     	0x000000018dfe5bdc figDeferredNotificationDispatchFunction + 44 (FigNotificationDeferral.c:232)
+10  libdispatch.dylib             	0x00000001827a185c _dispatch_client_callout + 16 (client_callout.mm:85)
+11  libdispatch.dylib             	0x0000000182790350 _dispatch_lane_serial_drain + 740 (queue.c:3939)
+12  libdispatch.dylib             	0x0000000182790e60 _dispatch_lane_invoke + 440 (queue.c:4030)
+13  libdispatch.dylib             	0x0000000182799e30 _dispatch_root_queue_drain + 364 (queue.c:7342)
+14  libdispatch.dylib             	0x0000000182799bf0 _dispatch_worker_thread + 268 (queue.c:7517)
+15  libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+16  libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 47:
+0   libsystem_kernel.dylib        	0x00000001829013cc __psynch_cvwait + 8
+1   libsystem_pthread.dylib       	0x000000018294009c _pthread_cond_wait + 984 (pthread_cond.c:862)
+2   CoreMedia                     	0x000000018dff4f08 WaitOnConditionTimed + 96 (DarwinSynchronization.c:689)
+3   CoreMedia                     	0x000000018dfe202c FigSemaphoreWaitRelative + 144 (DarwinSynchronization.c:907)
+4   MediaToolbox                  	0x0000000193a1abd0 piqca_SharedPollingThread + 224 (FigImageQueueForCoreAnimation.c:5660)
+5   CoreMedia                     	0x000000018dff4b0c figThreadMain + 224 (DarwinThread.c:833)
+6   libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+7   libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+Thread 48:
+0   libsystem_kernel.dylib        	0x00000001829013cc __psynch_cvwait + 8
+1   libsystem_pthread.dylib       	0x000000018294009c _pthread_cond_wait + 984 (pthread_cond.c:862)
+2   CoreMedia                     	0x000000018dff618c WaitOnCondition + 20 (DarwinSynchronization.c:638)
+3   CoreMedia                     	0x000000018dfe2034 FigSemaphoreWaitRelative + 152 (DarwinSynchronization.c:907)
+4   MediaToolbox                  	0x0000000193a14394 activitySchedulerOnThread + 96 (FigActivityScheduler_OnNewThread.m:171)
+5   CoreMedia                     	0x000000018dff4b0c figThreadMain + 224 (DarwinThread.c:833)
+6   libsystem_pthread.dylib       	0x000000018293fbc8 _pthread_start + 136 (pthread.c:931)
+7   libsystem_pthread.dylib       	0x000000018293ab80 thread_start + 8 (:-1)
+
+
+Thread 20 crashed with ARM Thread State (64-bit):
+    x0: 0x0000000120000030   x1: 0x000000011fbf400a   x2: 0x0000000001bfe770   x3: 0x0000000121bfe7c0
+    x4: 0x000000012787a84e   x5: 0x000000000000000e   x6: 0x0000000000000000   x7: 0x0000000000000000
+    x8: 0x000000000787a81e   x9: 0x000000011dff5868  x10: 0x0000000120000020  x11: 0x0000000000000002
+   x12: 0x0000000000000000  x13: 0x0000000000000002  x14: 0x0000000000000000  x15: 0x0000000000000000
+   x16: 0x00000001829792c0  x17: 0x00000001f1933a88  x18: 0x0000000000000000  x19: 0x00000001707baa10
+   x20: 0x00000001707baa70  x21: 0x000000013d1101e8  x22: 0x000000011dff5868  x23: 0x0000000000000008
+   x24: 0x0000000003c3d40f  x25: 0x0000000103bd16d0  x26: 0x0000000101a5c068  x27: 0x00000001707baa28
+   x28: 0x00000001707baa90   fp: 0x00000001707ba9f0   lr: 0x000000010328d548
+    sp: 0x00000001707ba9a0   pc: 0x00000001829794e0 cpsr: 0x20001000
+   esr: 0x92000007 (Data Abort) byte read Translation fault
+
+
+Binary Images:
+        0x100130000 -         0x100703fff BUSY (arm64)  <DF2B5FCC-FD02-38F5-AA5A-2565031D8B33> /Applications/BUSY.app/Contents/MacOS/BUSY
+        0x1008e0000 -         0x1008e3fff libswiftCompatibilitySpan.dylib (arm64e)  <80DDE416-95B4-334B-A0D3-1AE121A436A8> /Applications/BUSY.app/Contents/Frameworks/libswiftCompatibilitySpan.dylib
+        0x101878000 -         0x101883fff libobjc-trampolines.dylib (arm64e)  <9A87F143-AA9D-3C46-B2E8-B3FB9215E33E> /usr/lib/libobjc-trampolines.dylib
+        0x101adc000 -         0x101c03fff SentryWithoutUIKit (arm64)  <DBB89EE5-2255-3778-8BEF-1F75F94A937A> /Applications/BUSY.app/Contents/Frameworks/SentryWithoutUIKit.framework/Versions/A/SentryWithoutUIKit
+        0x103214000 -         0x103a67fff BusyLibKMP (arm64)  <ED4DDD9D-56A0-3AB9-8E17-F61B8CDBDD62> /Applications/BUSY.app/Contents/Frameworks/BusyLibKMP.framework/Versions/A/BusyLibKMP
+        0x11c63c000 -         0x11ccd3fff AGXMetalG13X (arm64e)  <85754BFD-AF86-38D8-997E-2A50A45EF2A0> /System/Library/Extensions/AGXMetalG13X.bundle/Contents/MacOS/AGXMetalG13X
+        0x182598000 -         0x18263357b dyld (arm64e)  <057E5157-4105-3787-B549-E605EB246448> /usr/lib/dyld
+        0x182638000 -         0x1826828ff libxpc.dylib (arm64e)  <A440B2F8-BC1A-3573-90F6-4C69E671366A> /usr/lib/system/libxpc.dylib
+        0x182786000 -         0x1827cc75f libdispatch.dylib (arm64e)  <63A54CE1-2AB6-3673-82E4-D8489D811475> /usr/lib/system/libdispatch.dylib
+        0x1827d0000 -         0x1828511f7 libsystem_c.dylib (arm64e)  <E098CB59-2C56-395C-ADE1-6EF590E61199> /usr/lib/system/libsystem_c.dylib
+        0x182852000 -         0x1828deff7 libc++.1.dylib (arm64e)  <EB94C9FE-91DA-3E9F-9C45-7B476FEAAEAE> /usr/lib/libc++.1.dylib
+        0x1828fd000 -         0x1829385f3 libsystem_kernel.dylib (arm64e)  <85034943-C8B6-3C69-8B4B-039CD25EF16D> /usr/lib/system/libsystem_kernel.dylib
+        0x182939000 -         0x182945a77 libsystem_pthread.dylib (arm64e)  <C0519BF8-8FC4-3222-A4A7-D98AF817277C> /usr/lib/system/libsystem_pthread.dylib
+        0x182976000 -         0x18297de0b libsystem_platform.dylib (arm64e)  <C26E58A4-34A1-3F9C-BDBC-EBC34426633A> /usr/lib/system/libsystem_platform.dylib
+        0x1829ae000 -         0x182eecfff CoreFoundation (arm64e)  <A62A694C-6A33-3D79-81CE-37440D549D08> /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+        0x183f9f000 -         0x184d885bf Foundation (arm64e)  <7C9ABA87-468A-3830-86E2-6AC8F8105ACD> /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+        0x18690f000 -         0x187d9f75f AppKit (arm64e)  <13F235C2-6ACB-3FB1-B165-A05F83EE09CB> /System/Library/Frameworks/AppKit.framework/Versions/C/AppKit
+        0x18dfb0000 -         0x18dfd7ddf caulk (arm64e)  <FA67137D-9735-3DCE-8716-AB20F8CD6E24> /System/Library/PrivateFrameworks/caulk.framework/Versions/A/caulk
+        0x18dfd8000 -         0x18e133a7f CoreMedia (arm64e)  <55BC34A8-77B8-325D-A54B-6C0CCCD0669E> /System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia
+        0x18e407000 -         0x18e70dfdf HIToolbox (arm64e)  <7537DC6D-3280-335E-9259-ED5D308D29EC> /System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/HIToolbox.framework/Versions/A/HIToolbox
+        0x192c7c000 -         0x193120ebf VideoToolbox (arm64e)  <D78E4A52-D6E8-3D88-AAF0-C3C8F583A965> /System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox
+        0x19375d000 -         0x19409b15f MediaToolbox (arm64e)  <86736515-2E68-3B28-923A-EDA418DDFDA1> /System/Library/Frameworks/MediaToolbox.framework/Versions/A/MediaToolbox
+        0x19410d000 -         0x19467bf3f libswiftCore.dylib (arm64e)  <93A84760-9028-3A6F-ACA6-087A0FDD9D9F> /usr/lib/swift/libswiftCore.dylib
+        0x1b2787000 -         0x1b3eae41f SwiftUI (arm64e)  <20A22D4F-7C44-3B84-929A-B83CB311C984> /System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI
+        0x1b3eaf000 -         0x1b3ef1d9f AttributeGraph (arm64e)  <536BBEE2-BADA-3D4C-961E-22E7601AECA7> /System/Library/PrivateFrameworks/AttributeGraph.framework/Versions/A/AttributeGraph
+        0x1e9464000 -         0x1ea02619f SwiftUICore (arm64e)  <73B037D1-2D43-374B-A87C-79E26B7AD6B0> /System/Library/Frameworks/SwiftUICore.framework/Versions/A/SwiftUICore
+
+
+External Modification Summary:
+  Calls made by other processes targeting this process:
+    task_for_pid: 0
+    thread_create: 0
+    thread_set_state: 0
+  Calls made by this process:
+    task_for_pid: 0
+    thread_create: 0
+    thread_set_state: 0
+  Calls made by all processes on this machine:
+    task_for_pid: 0
+    thread_create: 0
+    thread_set_state: 0
+
+VM Region Summary:
+ReadOnly portion of Libraries: Total=1.7G resident=0K(0%) swapped_out_or_unallocated=1.7G(100%)
+Writable regions: Total=553.9M written=610K(0%) resident=610K(0%) swapped_out=0K(0%) unallocated=553.3M(100%)
+
+                                VIRTUAL   REGION 
+REGION TYPE                        SIZE    COUNT (non-coalesced) 
+===========                     =======  ======= 
+Accelerate framework               128K        1 
+Activity Tracing                   256K        1 
+AttributeGraph Data               1024K        1 
+CG image                            80K        2 
+ColorSync                          560K       29 
+CoreAnimation                     5600K       21 
+CoreGraphics                        32K        2 
+CoreServices                       240K        1 
+CoreUI image data                 3040K        2 
+Dispatch continuations            64.0M        1 
+Foundation                          16K        1 
+Kernel Alloc Once                   32K        1 
+MALLOC                           246.7M       72 
+MALLOC guard page                  480K       30 
+Memory Tag 246                   201.0M      636 
+SQLite page cache                  384K        3 
+STACK GUARD                       56.8M       49 
+Stack                             33.5M       49 
+VM_ALLOCATE                        192K        6 
+__AUTH                            5643K      708 
+__AUTH_CONST                      77.4M      950 
+__CTF                               824        1 
+__DATA                            26.8M      936 
+__DATA_CONST                      29.6M      963 
+__DATA_DIRTY                      2764K      341 
+__FONT_DATA                        2352        1 
+__INFO_FILTER                         8        1 
+__LINKEDIT                       632.0M        7 
+__OBJC_RO                         61.4M        1 
+__OBJC_RW                         2397K        1 
+__TEXT                             1.1G      984 
+__TPRO_CONST                       128K        2 
+libnetwork                         128K        8 
+mapped file                      237.3M       46 
+page table in kernel               610K        1 
+shared memory                      880K       14 
+===========                     =======  ======= 
+TOTAL                              2.7G     5873 
+
+
+EOF

@@ -1,0 +1,7 @@
+build/
+.gradle/
+.kotlin/
+.idea/
+*.DS_Store
+local.properties
+swift-host/reproducer
